@@ -18,10 +18,10 @@ import { Button } from '@/components/Button/Button';
 type TaskDetailsProps = {
   task: Task | null;
   comments: Comment[];
-  onStartTask: (taskId: string) => Promise<void>;
-  onReturnTask: (taskId: string) => Promise<void>;
-  onCompleteTask: (taskId: string) => Promise<void>;
-  onAddComment: (taskId: string, content: string) => Promise<void>;
+  onStartTask?: (taskId: string) => Promise<void>;
+  onReturnTask?: (taskId: string) => Promise<void>;
+  onCompleteTask?: (taskId: string) => Promise<void>;
+  onAddComment?: (taskId: string, content: string) => Promise<void>;
 };
 
 type PendingAction = 'start' | 'return' | 'complete' | null;
@@ -38,6 +38,7 @@ export function TaskDetails({
 
   const [pendingAction, setPendingAction] = useState<PendingAction>(null);
 
+  // Пустое состояние
   if (!task) {
     return (
       <section className={styles.details}>
@@ -50,23 +51,31 @@ export function TaskDetails({
 
   const taskId = task.id;
 
+  // Статус задачи
   const isNew = task.status === 'new';
   const isWaiting = task.status === 'waiting';
   const isInProgress = task.status === 'in_progress';
 
-  const hasActions = isNew || isWaiting || isInProgress;
+  // Доступные действия
+  const canStart = (isNew || isWaiting) && Boolean(onStartTask);
+  const canReturn = isInProgress && Boolean(onReturnTask);
+  const canComplete = isInProgress && Boolean(onCompleteTask);
 
+  const hasActions = canStart || canReturn || canComplete;
+
+  // Данные клиента
   const clientName = task.client?.name ?? 'Клиент не указан';
   const inn = task.client?.inn ?? '';
   const kpp = task.client?.kpp ?? '';
 
+  // Универсальная обработка действий
   async function performAction(
     action: Exclude<PendingAction, null>,
-    callback: (taskId: string) => Promise<void>,
+    callback: ((taskId: string) => Promise<void>) | undefined,
     successMessage?: string,
     errorMessage = 'Не удалось изменить статус намотки',
   ) {
-    if (pendingAction) return;
+    if (!callback || pendingAction !== null) return;
 
     try {
       setPendingAction(action);
@@ -120,20 +129,25 @@ export function TaskDetails({
 
   return (
     <section className={styles.details}>
+      {/* Шапка */}
       <header className={styles.header}>
         <span className={styles.number}># {task.task_number}</span>
 
         <TaskStatus status={task.status} />
       </header>
 
+      {/* Описание */}
       <h2 className={styles.description}>{task.description}</h2>
 
+      {/* Дополнительная информация */}
       <div className={styles.meta}>
         <div className={styles.people}>
           <span className={styles.creator}>
             {task.creatorName ?? 'Неизвестный пользователь'}
           </span>
-          <MoveRight size={16} />
+
+          <MoveRight size={16} aria-hidden="true" />
+
           <span className={styles.assignee}>
             {task.assigneeName ?? 'Не назначен'}
           </span>
@@ -152,6 +166,7 @@ export function TaskDetails({
 
       <div className={styles.divider} />
 
+      {/* Информация о клиенте */}
       <section className={styles.client}>
         <div className={styles.field}>
           <span className={styles.label}>Название</span>
@@ -197,17 +212,21 @@ export function TaskDetails({
       {/* Комментарии */}
       <div className={styles.comments}>
         <Comments
-          key={task.id}
+          key={taskId}
           comments={comments}
-          onAddComment={(content) => onAddComment(taskId, content)}
-          canAddComment={task.status !== 'completed'}
+          onAddComment={
+            onAddComment
+              ? (content) => onAddComment(taskId, content)
+              : undefined
+          }
+          canAddComment={task.status !== 'completed' && Boolean(onAddComment)}
         />
       </div>
 
       {/* Действия */}
       {hasActions && (
         <div className={styles.actions}>
-          {(isNew || isWaiting) && (
+          {canStart && (
             <Button
               type="button"
               icon={<ArrowRight size={16} />}
@@ -219,28 +238,28 @@ export function TaskDetails({
             </Button>
           )}
 
-          {isInProgress && (
-            <>
-              <Button
-                type="button"
-                icon={<Undo2 size={16} />}
-                onClick={handleReturn}
-                loading={pendingAction === 'return'}
-                disabled={pendingAction !== null}
-              >
-                Вернуть
-              </Button>
+          {canReturn && (
+            <Button
+              type="button"
+              icon={<Undo2 size={16} />}
+              onClick={handleReturn}
+              loading={pendingAction === 'return'}
+              disabled={pendingAction !== null}
+            >
+              Вернуть
+            </Button>
+          )}
 
-              <Button
-                type="button"
-                icon={<Check size={16} />}
-                onClick={handleComplete}
-                loading={pendingAction === 'complete'}
-                disabled={pendingAction !== null}
-              >
-                Завершить
-              </Button>
-            </>
+          {canComplete && (
+            <Button
+              type="button"
+              icon={<Check size={16} />}
+              onClick={handleComplete}
+              loading={pendingAction === 'complete'}
+              disabled={pendingAction !== null}
+            >
+              Завершить
+            </Button>
           )}
         </div>
       )}

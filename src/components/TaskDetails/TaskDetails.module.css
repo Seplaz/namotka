@@ -8,6 +8,7 @@
   inline-size: 100%;
   min-inline-size: 0;
   block-size: fit-content;
+  margin-block-start: 42px;
 }
 
 /* Пустое состояние */
@@ -19,7 +20,7 @@
   justify-content: center;
   color: var(--color-text-secondary);
   text-align: center;
-  min-block-size: 200px;
+  block-size: 100%;
 }
 
 /* Шапка */
