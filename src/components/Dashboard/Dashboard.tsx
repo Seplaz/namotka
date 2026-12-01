@@ -1,6 +1,6 @@
 import styles from '@/components/Dashboard/Dashboard.module.css';
 
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { AnimatePresence } from 'motion/react';
 import { Plus } from 'lucide-react';
 
@@ -12,8 +12,8 @@ import { TaskList } from '@/components/TaskList/TaskList';
 import { TaskDetails } from '@/components/TaskDetails/TaskDetails';
 import { Button } from '@/components/Button/Button';
 import { Modal } from '@/components/Modal/Modal';
-import { NewTask } from '@/components/NewTask/NewTask';
 import { Input } from '@/components/Input/Input';
+import { Loader } from '@/components/Loader/Loader';
 
 import {
   initialTaskDraft,
@@ -29,6 +29,12 @@ type DashboardProps = {
   commentsByTask: Record<string, Comment[]>;
   onAddComment: (taskId: string, content: string) => Promise<void>;
 };
+
+const NewTask = lazy(() =>
+  import('@/components/NewTask/NewTask').then((module) => ({
+    default: module.NewTask,
+  })),
+);
 
 export function Dashboard({
   tasks,
@@ -127,7 +133,7 @@ export function Dashboard({
           onSelectTask={handleSelectTask}
           emptyMessage="Намотки отсутствуют."
         />
-        
+
         <TaskDetails
           task={selectedTask}
           comments={selectedTask ? (commentsByTask[selectedTask.id] ?? []) : []}
@@ -142,12 +148,14 @@ export function Dashboard({
       <AnimatePresence>
         {isModalOpen && (
           <Modal onClose={handleCloseModal} titleId="new-task-title">
-            <NewTask
-              draft={taskDraft}
-              onDraftChange={setTaskDraft}
-              onClose={handleCloseModal}
-              onSubmit={onCreateTask}
-            />
+            <Suspense fallback={<Loader />}>
+              <NewTask
+                draft={taskDraft}
+                onDraftChange={setTaskDraft}
+                onClose={handleCloseModal}
+                onSubmit={onCreateTask}
+              />
+            </Suspense>
           </Modal>
         )}
       </AnimatePresence>

@@ -25,7 +25,7 @@
   min-inline-size: 0;
 }
 
-.button {
+.header > .button {
   justify-self: flex-end;
   flex: 0 0 auto;
   inline-size: fit-content;

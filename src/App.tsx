@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import type { Session } from '@supabase/supabase-js';
 
@@ -11,12 +11,39 @@ import {
 } from '@/services/profileService';
 
 import { Header } from '@/components/Header/Header';
-import { LoginPage } from '@/pages/LoginPage/LoginPage';
-import { RegisterPage } from '@/pages/RegisterPage/RegisterPage';
-import { DashboardPage } from '@/pages/DashboardPage/DashboardPage';
-import { ArchivePage } from '@/pages/ArchivePage/ArchivePage';
-import { AccessRestrictedPage } from '@/pages/AccessRestrictedPage/AccessRestrictedPage';
 import { Loader } from './components/Loader/Loader';
+
+const LoginPage = lazy(() =>
+  import('@/pages/LoginPage/LoginPage').then((module) => ({
+    default: module.LoginPage,
+  })),
+);
+
+const RegisterPage = lazy(() =>
+  import('@/pages/RegisterPage/RegisterPage').then((module) => ({
+    default: module.RegisterPage,
+  })),
+);
+
+const DashboardPage = lazy(() =>
+  import('@/pages/DashboardPage/DashboardPage').then((module) => ({
+    default: module.DashboardPage,
+  })),
+);
+
+const ArchivePage = lazy(() =>
+  import('@/pages/ArchivePage/ArchivePage').then((module) => ({
+    default: module.ArchivePage,
+  })),
+);
+
+const AccessRestrictedPage = lazy(() =>
+  import('@/pages/AccessRestrictedPage/AccessRestrictedPage').then(
+    (module) => ({
+      default: module.AccessRestrictedPage,
+    }),
+  ),
+);
 
 function App() {
   const [session, setSession] = useState<Session | null>(null);
@@ -177,66 +204,73 @@ function App() {
 
       {loading ? (
         <Loader />
-      ) : session && !hasAccess ? (
-        <AccessRestrictedPage message={accessMessage} onLogout={handleLogout} />
       ) : (
-        <Routes>
-          <Route
-            path="/login"
-            element={
-              isAuthenticated ? (
-                <Navigate to="/dashboard" replace />
-              ) : (
-                <LoginPage />
-              )
-            }
-          />
-
-          <Route
-            path="/register"
-            element={
-              isAuthenticated ? (
-                <Navigate to="/dashboard" replace />
-              ) : (
-                <RegisterPage />
-              )
-            }
-          />
-
-          <Route
-            path="/dashboard"
-            element={
-              isAuthenticated ? (
-                <DashboardPage />
-              ) : (
-                <Navigate to="/login" replace />
-              )
-            }
-          />
-
-          <Route
-            path="/archive"
-            element={
-              isAuthenticated ? (
-                <ArchivePage />
-              ) : (
-                <Navigate to="/login" replace />
-              )
-            }
-          />
-
-          <Route
-            path="/"
-            element={
-              <Navigate
-                to={isAuthenticated ? '/dashboard' : '/login'}
-                replace
+        <Suspense fallback={<Loader />}>
+          {session && !hasAccess ? (
+            <AccessRestrictedPage
+              message={accessMessage}
+              onLogout={handleLogout}
+            />
+          ) : (
+            <Routes>
+              <Route
+                path="/login"
+                element={
+                  isAuthenticated ? (
+                    <Navigate to="/dashboard" replace />
+                  ) : (
+                    <LoginPage />
+                  )
+                }
               />
-            }
-          />
 
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+              <Route
+                path="/register"
+                element={
+                  isAuthenticated ? (
+                    <Navigate to="/dashboard" replace />
+                  ) : (
+                    <RegisterPage />
+                  )
+                }
+              />
+
+              <Route
+                path="/dashboard"
+                element={
+                  isAuthenticated ? (
+                    <DashboardPage />
+                  ) : (
+                    <Navigate to="/login" replace />
+                  )
+                }
+              />
+
+              <Route
+                path="/archive"
+                element={
+                  isAuthenticated ? (
+                    <ArchivePage />
+                  ) : (
+                    <Navigate to="/login" replace />
+                  )
+                }
+              />
+
+              <Route
+                path="/"
+                element={
+                  <Navigate
+                    to={isAuthenticated ? '/dashboard' : '/login'}
+                    replace
+                  />
+                }
+              />
+
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          )}
+        </Suspense>
       )}
     </>
   );

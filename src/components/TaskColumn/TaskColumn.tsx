@@ -1,7 +1,7 @@
 import styles from '@/components/TaskColumn/TaskColumn.module.css';
 import type { Task } from '@/types/task';
 import type { Comment } from '@/types/comment';
-import { TaskCard } from '@/components/TaskCard/TaskCard';
+// import { TaskCard } from '@/components/TaskCard/TaskCard';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 
 type TaskColumnProps = {
@@ -23,13 +23,13 @@ export function TaskColumn({
   tasks,
   emptyImage,
   emptyMessage,
-  expandedTaskId,
-  onToggleTask,
-  onStartTask,
-  onReturnTask,
-  onCompleteTask,
-  commentsByTask,
-  onAddComment,
+  // expandedTaskId,
+  // onToggleTask,
+  // onStartTask,
+  // onReturnTask,
+  // onCompleteTask,
+  // commentsByTask,
+  // onAddComment,
 }: TaskColumnProps) {
   const shouldReduceMotion = useReducedMotion();
 
@@ -66,7 +66,7 @@ export function TaskColumn({
                   layout: { duration: 0.2, ease: 'easeOut' },
                 }}
               >
-                <TaskCard
+                {/* <TaskCard
                   {...task}
                   expanded={expandedTaskId === task.id}
                   onToggleExpand={() => onToggleTask(task.id)}
@@ -79,7 +79,7 @@ export function TaskColumn({
                       ? (content) => onAddComment(task.id, content)
                       : undefined
                   }
-                />
+                /> */}
               </motion.div>
             ))}
           </AnimatePresence>
