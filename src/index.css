@@ -15,23 +15,23 @@
   --color-surface-disabled: #101010;
 
   /* Input backgrounds */
-  --color-input-background: #171717;
-  --color-input-background-hover: #1d1d1d;
-  --color-input-background-focus: #242424;
+  --color-input-background: #141414;
+  --color-input-background-hover: #1a1a1a;
+  --color-input-background-focus: #1c1c1c;
   --color-input-background-disabled: #101010;
 
   /* Text */
   --color-text-primary: #f2f2f2;
   --color-text-secondary: #a3a3a3;
-  --color-text-placeholder: #737373;
+  --color-text-placeholder: #8c8c8c;
   --color-text-disabled: #525252;
 
   /* Borders and focus */
-  --color-border: #292929;
-  --color-input-border: #292929;
-  --color-input-border-hover: #404040;
-  --color-input-border-focus: #777777;
-  --color-focus-ring: rgb(163 163 163 / 20%);
+  --color-border: rgb(255 255 255 / 10%);
+  --color-input-border: rgb(255 255 255 / 20%);
+  --color-input-border-hover: rgb(255 255 255 / 32%);
+  --color-input-border-focus: #a3a3a3;
+  --color-input-border-error: #e5726f; 
 
   /* Primary button */
   --color-button-background: #f2f2f2;
@@ -45,14 +45,16 @@
   --color-button-text-disabled: #666666;
 
   /* Secondary button */
-  --color-button-secondary-background: #171717;
-  --color-button-secondary-background-hover: #222222;
-  --color-button-secondary-text: #e5e5e5;
+  --color-button-secondary-background: #232323;
+  --color-button-secondary-background-hover: #2d2d2d;
+  --color-button-secondary-background-active: #373737;
+  --color-button-secondary-border: rgb(255 255 255 / 10%);
+  --color-button-secondary-text: #ececec;
 
   /* Links */
-  --color-link: #a3a3a3;
-  --color-link-hover: #f2f2f2;
-  --color-link-active: #d4d4d4;
+  --color-link: #d4d4d4;
+  --color-link-hover: #fafafa;
+  --color-link-active: #a3a3a3;
 
   /* Accent */
   --color-accent: #a3a3a3;
