@@ -1,20 +1,15 @@
 .header {
-  display: flex;
-  align-items: center;
-  gap: 48px;
-  padding: 24px 48px;
-  background-color: var(--color-surface);
-  border-bottom: 2px solid var(--color-input-border);
+  /* display: flex; */
+  /* justify-content: center; */
+  inline-size: 100%;
+}
+
+.header > a:focus {
+  outline: none;
 }
 
 .logo {
-  display: block;
+  inline-size: 100%;
+  max-block-size: 100px;
   user-select: none;
-  block-size: 20px;
-}
-
-@media (max-width: 768px) {
-  .header {
-    padding: 24px;
-  }
 }
