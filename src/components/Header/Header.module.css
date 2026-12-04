@@ -1,4 +1,6 @@
 .header {
+  display: flex;
+  justify-content: center;
   inline-size: 100%;
 }
 
@@ -8,7 +10,7 @@
 
 .logo {
   display: block;
-  inline-size: 100%;
+  /* inline-size: 100%; */
   block-size: auto;
   user-select: none;
 }

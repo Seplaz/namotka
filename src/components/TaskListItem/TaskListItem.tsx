@@ -28,38 +28,37 @@ export function TaskListItem({
       onClick={() => onSelect(task.id)}
     >
       <span className={styles.header}>
-        <span className={styles.heading}>
-          <span className={styles.number}># {task.task_number}</span>
-          <span className={styles.description}>{task.description}</span>
-        </span>
+        <span className={styles.description}>{task.description}</span>
 
         <TaskStatus status={task.status} />
       </span>
 
+      <span className={styles.content}>
+        <span className={styles.client}>
+          {task.client.name ?? 'Клиент не указан'}
+        </span>
+
+        {task.scheduled_at && (
+          <span className={styles.schedule}>
+            <TaskSchedule scheduledAt={task.scheduled_at} />
+          </span>
+        )}
+      </span>
+
       <span className={styles.footer}>
-          <span className={styles.client}>
-            {task.client.name ?? 'Клиент не указан'}
+        <span className={styles.people}>
+          <span className={styles.creator}>
+            {task.creatorName ?? 'Неизвестно'}
           </span>
-
-          <span className={styles.people}>
-            <span className={styles.creator}>
-              {task.creatorName ?? 'Неизвестно'}
-            </span>
-            <MoveRight size={16} />
-            <span className={styles.assignee}>
-              {task.assigneeName ?? 'Не назначен'}
-            </span>
+          <MoveRight size={16} />
+          <span className={styles.assignee}>
+            {task.assigneeName ?? 'Не назначен'}
           </span>
+        </span>
 
-          {task.scheduled_at && (
-            <span className={styles.schedule}>
-              <TaskSchedule scheduledAt={task.scheduled_at} />
-            </span>
-          )}
-
-          <span className={styles.priority}>
-            <TaskPriority priority={task.priority} />
-          </span>
+        <span className={styles.priority}>
+          <TaskPriority priority={task.priority} />
+        </span>
       </span>
     </button>
   );

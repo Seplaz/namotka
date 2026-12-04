@@ -105,6 +105,17 @@ export function Dashboard({
 
   return (
     <main className={styles.dashboard}>
+      <div className={styles.aside}>
+        <Button
+          className={styles.button}
+          type="button"
+          icon={<Plus size={16} />}
+          onClick={handleOpenModal}
+        >
+          Новая намотка
+        </Button>
+      </div>
+
       {/* Верхняя панель */}
       <div className={styles.header}>
         <Input
@@ -114,15 +125,6 @@ export function Dashboard({
           onChange={(event) => setSearchQuery(event.target.value)}
           placeholder="Поиск по намоткам"
         />
-
-        <Button
-          className={styles.button}
-          type="button"
-          icon={<Plus size={16} />}
-          onClick={handleOpenModal}
-        >
-          Новая намотка
-        </Button>
       </div>
 
       {/* Основная область */}
