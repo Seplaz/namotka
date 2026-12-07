@@ -1,7 +1,7 @@
 import styles from '@/components/Confirm/Confirm.module.css';
 import { Modal } from '@/components/Modal/Modal';
 import { Button } from '@/components/Button/Button';
-import { AlertTriangle } from 'lucide-react';
+import { CircleAlert } from 'lucide-react';
 
 type ConfirmProps = {
   title: string;
@@ -32,7 +32,7 @@ export function Confirm({
     <Modal onClose={handleClose} titleId="confirm-modal-title">
       <div className={styles.modal}>
         <div className={styles.icon}>
-          <AlertTriangle size={24} />
+          <CircleAlert size={24} />
         </div>
 
         <div className={styles.content}>
