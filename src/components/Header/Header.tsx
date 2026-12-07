@@ -4,8 +4,6 @@ import { Link } from '@/components/Link/Link';
 
 type HeaderProps = {
   isAuthenticated: boolean;
-  fullName?: string;
-  onLogout: () => void;
 };
 
 export function Header({ isAuthenticated }: HeaderProps) {

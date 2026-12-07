@@ -1,6 +1,3 @@
-
-/* Основная форма */
-
 .new {
   display: flex;
   flex-direction: column;
@@ -23,8 +20,6 @@
   background-color: var(--color-surface);
 }
 
-/* Заголовок и кнопка закрытия */
-
 .header {
   display: flex;
   align-items: center;
@@ -42,9 +37,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 6px;
+  padding: 12px;
   border: none;
-  border-radius: 999px;
+  border-radius: 12px;
   background: transparent;
   color: var(--color-text-secondary);
   line-height: 1;
@@ -68,8 +63,6 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
-
-/* Поле клиента и автодополнение */
 
 .clientInputWrapper {
   position: relative;
@@ -150,8 +143,6 @@
   overflow-wrap: anywhere;
 }
 
-/* Планирование звонка */
-
 .schedule {
   display: flex;
   align-items: center;
@@ -203,8 +194,8 @@
 }
 
 .schedule input:checked + .checkbox {
-  border-color: #F2F2F2;
-  background-color: #F2F2F2;
+  border-color: #f2f2f2;
+  background-color: #f2f2f2;
   color: #090909;
 }
 
@@ -218,22 +209,16 @@
   cursor: not-allowed;
 }
 
-/* Дата и время звонка */
-
 .datetime {
   display: flex;
   gap: 24px;
   inline-size: 100%;
 }
 
-/* Действия формы */
-
 .actions {
   display: flex;
   gap: 24px;
 }
-
-/* Адаптивность */
 
 @media (max-width: 520px) {
   .form {
@@ -246,8 +231,6 @@
     gap: 16px;
   }
 }
-
-/* Уменьшение анимации */
 
 @media (prefers-reduced-motion: reduce) {
   .clientResult,

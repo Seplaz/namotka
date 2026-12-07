@@ -1,10 +1,13 @@
 import styles from './Comments.module.css';
+
 import { useState } from 'react';
 import { CornerRightUp } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+
+import type { Comment } from '@/types/comment';
+
 import { Input } from '@/components/Input/Input';
 import { useToast } from '@/hooks/useToast';
-import type { Comment } from '@/types/comment';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 
 const MAX_COMMENT_LENGTH = 1000;
 
@@ -14,7 +17,7 @@ type CommentsProps = {
   canAddComment?: boolean;
 };
 
-const commentVariants = {
+const variants = {
   hidden: {
     opacity: 0,
     y: 8,
@@ -46,14 +49,19 @@ export function Comments({
   const hasContent = trimmedContent.length > 0;
   const isTooLong = trimmedContent.length > MAX_COMMENT_LENGTH;
 
+  const shouldReduceMotion = useReducedMotion();
+
+  const transition = {
+    duration: shouldReduceMotion ? 0 : 0.2,
+    ease: [0.22, 1, 0.36, 1] as const,
+  };
+
   async function handleSubmit() {
     if (!hasContent || isTooLong || isSending || !onAddComment) return;
 
     try {
       setIsSending(true);
-
       await onAddComment(trimmedContent);
-
       setContent('');
     } catch (error) {
       console.error('Не удалось отправить комментарий:', error);
@@ -67,19 +75,12 @@ export function Comments({
     }
   }
 
-  const shouldReduceMotion = useReducedMotion();
-
-  const commentTransition = {
-    duration: shouldReduceMotion ? 0 : 0.2,
-    ease: [0.22, 1, 0.36, 1] as const,
-  };
-
   return (
     <section className={styles.comments}>
-      <div className={styles.heading}>
+      <header className={styles.header}>
         <h3 className={styles.title}>Комментарии</h3>
         <span className={styles.count}>{comments.length}</span>
-      </div>
+      </header>
 
       <div className={styles.list}>
         <AnimatePresence initial={false} mode="popLayout">
@@ -88,20 +89,20 @@ export function Comments({
               <motion.article
                 key={comment.id}
                 className={styles.comment}
-                variants={commentVariants}
+                variants={variants}
                 initial="hidden"
                 animate="visible"
                 exit="exit"
-                transition={commentTransition}
+                transition={transition}
                 layout="position"
                 style={{ overflow: 'hidden' }}
               >
-                <div className={styles.commentMeta}>
+                <div className={styles.meta}>
                   <span className={styles.author}>
                     {comment.authorName ?? 'Неизвестный пользователь'}
                   </span>
 
-                  <time dateTime={comment.created_at}>
+                  <time className={styles.date} dateTime={comment.created_at}>
                     {new Date(comment.created_at).toLocaleString('ru-RU', {
                       day: 'numeric',
                       month: 'short',
@@ -111,7 +112,7 @@ export function Comments({
                   </time>
                 </div>
 
-                <p className={styles.commentText}>{comment.content}</p>
+                <p className={styles.text}>{comment.content}</p>
               </motion.article>
             ))
           ) : (
@@ -121,7 +122,7 @@ export function Comments({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={commentTransition}
+              transition={transition}
             >
               Пока нет комментариев
             </motion.p>
@@ -152,7 +153,7 @@ export function Comments({
             disabled={!hasContent || isTooLong || isSending}
             aria-label="Отправить комментарий"
           >
-            <CornerRightUp size={20} />
+            <CornerRightUp size={18} />
           </button>
         </form>
       )}

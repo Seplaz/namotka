@@ -29,6 +29,7 @@
 
 .eye {
   position: absolute;
+  top: 13px;
   right: 12px;
   display: inline-flex;
   align-items: center;

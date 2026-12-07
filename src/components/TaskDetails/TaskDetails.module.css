@@ -8,10 +8,7 @@
   inline-size: 100%;
   min-inline-size: 0;
   block-size: fit-content;
-  margin-block-start: 42px;
 }
-
-/* Пустое состояние */
 
 .empty {
   display: flex;
@@ -23,78 +20,6 @@
   block-size: 100%;
 }
 
-/* Шапка */
-
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-inline-size: 0;
-}
-
-.number {
-  color: var(--color-text-secondary);
-  font-size: 16px;
-  font-weight: 400;
-  white-space: nowrap;
-}
-
-.description {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.4;
-  text-align: start;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  min-inline-size: 0;
-}
-
-/* Дополнительная информация */
-
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.people {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--color-text-secondary);
-  font-size: 12px;
-  white-space: nowrap;
-  overflow: hidden;
-  min-inline-size: 0;
-}
-
-.creator,
-.assignee {
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  overflow: hidden;
-  min-inline-size: 0;
-}
-
-.people svg {
-  flex: 0 0 auto;
-}
-
-.schedule {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: start;
-  white-space: nowrap;
-  min-inline-size: 0;
-}
-
-/* Разделитель */
-
 .divider {
   flex: 0 0 auto;
   background-color: var(--color-border);
@@ -102,12 +27,10 @@
   block-size: 2px;
 }
 
-/* Информация о клиенте */
-
 .client {
   display: grid;
-  gap: 16px;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
   min-inline-size: 0;
 }
 
@@ -124,22 +47,16 @@
 }
 
 .value {
-  font-size: 12px;
-  min-inline-size: 0;
-  overflow-wrap: anywhere;
-}
-
-.copy {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-size: 12px;
+  gap: 8px;
   min-inline-size: 0;
+  font-size: 12px;
+  overflow-wrap: anywhere;
 }
 
-.copy > span {
+.value > span:first-child {
   min-inline-size: 0;
-  overflow-wrap: anywhere;
 }
 
 .comments {
@@ -154,4 +71,16 @@
 .actions > * {
   flex: 1;
   min-inline-size: 0;
+}
+
+@media (max-width: 1024px) {
+  .client {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .client {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

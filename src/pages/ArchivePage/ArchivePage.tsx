@@ -1,11 +1,16 @@
 import { useEffect, useState } from 'react';
+
 import { Archive } from '@/components/Archive/Archive';
 import { Loader } from '@/components/Loader/Loader';
+
 import { getTasks } from '@/services/tasksService';
 import { getComments } from '@/services/commentsService';
+
 import { supabase } from '@/lib/supabase';
+
 import type { Task } from '@/types/task';
 import type { Comment } from '@/types/comment';
+
 import { useToast } from '@/hooks/useToast';
 
 function groupCommentsByTask(comments: Comment[]): Record<string, Comment[]> {
@@ -82,6 +87,7 @@ export function ArchivePage() {
           setLoadError(
             'Не удалось загрузить архив. Попробуйте обновить страницу.',
           );
+
           showToast({
             type: 'error',
             message: 'Не удалось загрузить архив.',

@@ -1,0 +1,85 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 24px;
+  block-size: 100%;
+  padding: 24px;
+  /* border-inline-end: 2px solid var(--color-border); */
+}
+
+.pages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  border-radius: 12px;
+  gap: 12px;
+  color: var(--color-text-secondary);
+  font-size: 16px;
+  font-weight: 400;
+  text-decoration: none;
+  line-height: normal;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease;
+}
+
+.link:hover {
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-hover);
+}
+
+.link.active {
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-selected);
+}
+
+.link:focus-visible,
+.logout:focus-visible {
+  outline: 2px solid var(--color-input-border-focus);
+  outline-offset: 2px;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.username {
+  overflow: hidden;
+  color: var(--color-text-primary);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease;
+}
+
+.logout:hover {
+  background-color: var(--color-surface-hover);
+  color: var(--color-text-primary);
+}

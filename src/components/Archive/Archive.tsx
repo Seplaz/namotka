@@ -8,6 +8,7 @@ import type { Comment } from '@/types/comment';
 import { Input } from '@/components/Input/Input';
 import { TaskList } from '@/components/TaskList/TaskList';
 import { TaskDetails } from '@/components/TaskDetails/TaskDetails';
+import { Search } from 'lucide-react';
 
 type ArchiveProps = {
   tasks: Task[];
@@ -20,7 +21,6 @@ export function Archive({ tasks, commentsByTask }: ArchiveProps) {
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
-  // Поиск по задачам и данным клиента.
   const filteredTasks = tasks.filter((task) => {
     if (!normalizedQuery) return true;
 
@@ -43,7 +43,6 @@ export function Archive({ tasks, commentsByTask }: ArchiveProps) {
     );
   });
 
-  // Выбранная задача или первая задача из результатов поиска.
   const selectedTask =
     filteredTasks.find((task) => task.id === selectedTaskId) ??
     filteredTasks[0] ??
@@ -55,21 +54,19 @@ export function Archive({ tasks, commentsByTask }: ArchiveProps) {
 
   return (
     <main className={styles.archive}>
-      {/* Поиск */}
-      <div className={styles.header}>
-        <Input
-          className={styles.search}
-          type="search"
-          value={searchQuery}
-          onChange={(event) => setSearchQuery(event.target.value)}
-          placeholder="Поиск по архиву"
-        />
-      </div>
-
-      {/* Список и подробности */}
       <div className={styles.content}>
+        <div className={styles.toolbar}>
+          <Input
+            className={styles.search}
+            type="search"
+            value={searchQuery}
+            onChange={(event) => setSearchQuery(event.target.value)}
+            placeholder="Поиск по архиву"
+            icon={<Search size={16} />}
+          />
+        </div>
+
         <TaskList
-          title="Завершённые"
           tasks={filteredTasks}
           selectedTaskId={selectedTask?.id ?? null}
           onSelectTask={handleSelectTask}

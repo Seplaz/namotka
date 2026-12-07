@@ -11,7 +11,6 @@ type TaskListProps = {
   selectedTaskId: string | null;
   onSelectTask: (taskId: string) => void;
   emptyMessage?: string;
-  title?: string;
 };
 
 export function TaskList({
@@ -19,14 +18,11 @@ export function TaskList({
   selectedTaskId,
   onSelectTask,
   emptyMessage = 'Намотки отсутствуют',
-  title = 'Список намоток',
 }: TaskListProps) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
     <section className={styles.list}>
-      <h2 className={styles.title}>{title}</h2>
-
       {tasks.length === 0 ? (
         <div className={styles.empty}>
           <p className={styles.message}>{emptyMessage}</p>
