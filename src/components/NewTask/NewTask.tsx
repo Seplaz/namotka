@@ -431,7 +431,7 @@ export function NewTask({
 
                       <span className={styles.clientResultMeta}>
                         ИНН: {client.inn}
-                        {client.kpp ? ` · КПП: ${client.kpp}` : ''}
+                        {client.kpp ? ` - КПП: ${client.kpp}` : ''}
                       </span>
                     </button>
                   ))}

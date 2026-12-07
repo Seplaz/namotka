@@ -282,7 +282,7 @@ export function Register() {
           Зарегистрироваться
         </Button>
 
-        <Link to="/login">Войти</Link>
+        <Link to="/login">Уже есть аккаунт? Войти</Link>
       </motion.form>
     </div>
   );

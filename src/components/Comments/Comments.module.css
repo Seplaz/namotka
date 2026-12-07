@@ -5,28 +5,28 @@
   min-inline-size: 0;
 }
 
-.heading {
+.header {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
 .title {
-  color: var(--color-text-primary);
   font-size: 12px;
-  font-weight: 400;
+  font-weight: 500;
 }
 
 .count {
   color: var(--color-text-secondary);
   font-size: 12px;
-  font-weight: 400;
 }
 
 .list {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  max-block-size: 320px;
+  overflow-y: auto;
   min-inline-size: 0;
 }
 
@@ -34,12 +34,11 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 12px;
-  border-radius: 12px;
-  background-color: var(--color-surface-disabled);
+  padding-block-end: 12px;
+  border-block-end: 1px solid var(--color-border);
 }
 
-.commentMeta {
+.meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -48,27 +47,24 @@
 }
 
 .author {
-  color: var(--color-text-primary);
   font-size: 12px;
-  font-weight: 400;
+  font-weight: 500;
 }
 
-.commentMeta time {
+.date {
   color: var(--color-text-placeholder);
-  font-size: 12px;
-  font-weight: 400;
+  font-size: 11px;
+  white-space: nowrap;
 }
 
-.commentText {
-  margin: 0;
+.text {
   color: var(--color-text-secondary);
-  font-size: 16px;
-  line-height: normal;
+  font-size: 12px;
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
 .empty {
-  margin: 0;
   color: var(--color-text-placeholder);
   font-size: 12px;
 }
@@ -79,24 +75,23 @@
 }
 
 .input {
-  padding-inline-end: 38px;
+  padding-inline-end: 40px;
 }
 
 .submit {
   position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0;
   border: none;
   background: transparent;
   color: var(--color-text-secondary);
   cursor: pointer;
-  transition:
-    color 150ms ease,
-    opacity 150ms ease;
   transform: translateY(-50%);
-  inset-inline-end: 12px;
-  inset-block-start: 50%;
+  transition: color 150ms ease;
 }
 
 .submit:hover:not(:disabled) {

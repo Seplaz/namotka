@@ -2,7 +2,7 @@ import styles from '@/components/Dashboard/Dashboard.module.css';
 
 import { lazy, Suspense, useState } from 'react';
 import { AnimatePresence } from 'motion/react';
-import { Plus } from 'lucide-react';
+import { Plus, Search } from 'lucide-react';
 
 import type { Task } from '@/types/task';
 import type { Comment } from '@/types/comment';
@@ -105,28 +105,27 @@ export function Dashboard({
 
   return (
     <main className={styles.dashboard}>
-      {/* Верхняя панель */}
-      <div className={styles.header}>
-        <Input
-          className={styles.search}
-          type="search"
-          value={searchQuery}
-          onChange={(event) => setSearchQuery(event.target.value)}
-          placeholder="Поиск по намоткам"
-        />
-
-        <Button
-          className={styles.button}
-          type="button"
-          icon={<Plus size={16} />}
-          onClick={handleOpenModal}
-        >
-          Новая намотка
-        </Button>
-      </div>
-
-      {/* Основная область */}
       <div className={styles.content}>
+        <div className={styles.toolbar}>
+          <Input
+            className={styles.search}
+            type="search"
+            value={searchQuery}
+            onChange={(event) => setSearchQuery(event.target.value)}
+            placeholder="Поиск по намоткам"
+            icon={<Search size={16} />}
+          />
+
+          <Button
+            className={styles.button}
+            type="button"
+            icon={<Plus size={16} />}
+            onClick={handleOpenModal}
+          >
+            Новая намотка
+          </Button>
+        </div>
+
         <TaskList
           tasks={filteredTasks}
           selectedTaskId={selectedTask?.id ?? null}
@@ -144,7 +143,6 @@ export function Dashboard({
         />
       </div>
 
-      {/* Модальное окно находится вне grid с двумя колонками */}
       <AnimatePresence>
         {isModalOpen && (
           <Modal onClose={handleCloseModal} titleId="new-task-title">

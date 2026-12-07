@@ -12,6 +12,7 @@ import {
 
 import { Header } from '@/components/Header/Header';
 import { Loader } from './components/Loader/Loader';
+import { AuthenticatedLayout } from '@/components/AuthenticatedLayout/AuthenticatedLayout';
 
 const LoginPage = lazy(() =>
   import('@/pages/LoginPage/LoginPage').then((module) => ({
@@ -196,11 +197,7 @@ function App() {
 
   return (
     <>
-      <Header
-        isAuthenticated={isAuthenticated}
-        fullName={profile ? formatFullName(profile) : ''}
-        onLogout={handleLogout}
-      />
+      <Header isAuthenticated={isAuthenticated} />
 
       {loading ? (
         <Loader />
@@ -236,26 +233,20 @@ function App() {
               />
 
               <Route
-                path="/dashboard"
                 element={
                   isAuthenticated ? (
-                    <DashboardPage />
+                    <AuthenticatedLayout
+                      fullName={profile ? formatFullName(profile) : ''}
+                      onLogout={handleLogout}
+                    />
                   ) : (
                     <Navigate to="/login" replace />
                   )
                 }
-              />
-
-              <Route
-                path="/archive"
-                element={
-                  isAuthenticated ? (
-                    <ArchivePage />
-                  ) : (
-                    <Navigate to="/login" replace />
-                  )
-                }
-              />
+              >
+                <Route path="/dashboard" element={<DashboardPage />} />
+                <Route path="/archive" element={<ArchivePage />} />
+              </Route>
 
               <Route
                 path="/"

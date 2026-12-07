@@ -1,12 +1,12 @@
 .group {
   display: grid;
-  gap: 4px;
+  /* gap: 4px; */
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
-  padding: 4px;
-  border: 2px solid var(--color-border);
+  /* padding: 4px; */
+  /* border: 2px solid var(--color-border); */
   border-radius: 12px;
-  background-color: var(--color-surface-disabled);
+  background-color: var(--color-input-background);
   inline-size: 100%;
 }
 
@@ -16,9 +16,9 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 10px 12px;
-  border: 1px solid transparent;
-  border-radius: 8px;
+  padding: 12px 24px;
+  /* border: 1px solid transparent; */
+  border-radius: 12px;
   background-color: transparent;
   color: var(--color-text-placeholder);
   font-weight: 400;

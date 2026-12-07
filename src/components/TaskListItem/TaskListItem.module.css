@@ -1,7 +1,6 @@
 .item {
   display: flex;
   flex-direction: column;
-  gap: 12px;
   padding: 24px;
   border: none;
   border-radius: 24px;
@@ -10,6 +9,7 @@
   transition: background-color 150ms ease;
   inline-size: 100%;
   min-inline-size: 0;
+  gap: 12px;
 }
 
 .item:hover {
@@ -26,101 +26,4 @@
 
 .item:focus-visible {
   outline: 2px solid var(--color-accent);
-}
-
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-inline-size: 0;
-}
-
-.heading {
-  display: flex;
-  flex: 1 1 0;
-  align-items: center;
-  gap: 12px;
-  min-inline-size: 0;
-}
-
-.number {
-  flex: 0 0 auto;
-  color: var(--color-text-secondary);
-  font-size: 16px;
-  font-weight: 400;
-  white-space: nowrap;
-}
-
-.description {
-  flex: 1 1 auto;
-  font-size: 16px;
-  font-weight: 500;
-  text-align: start;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  overflow: hidden;
-  min-inline-size: 0;
-  overflow-wrap: anywhere;
-}
-
-.footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  inline-size: 100%;
-  min-inline-size: 0;
-}
-
-.client {
-  justify-self: start;
-  color: var(--color-text-secondary);
-  font-size: 12px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  overflow: hidden;
-  min-inline-size: 0;
-}
-
-.people {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--color-text-secondary);
-  font-size: 12px;
-  white-space: nowrap;
-  overflow: hidden;
-  min-inline-size: 0;
-}
-
-.creator,
-.assignee {
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  overflow: hidden;
-  min-inline-size: 0;
-}
-
-.people svg {
-  flex: 0 0 auto;
-}
-
-.schedule {
-  display: flex;
-  align-items: center;
-  justify-content: start;
-  white-space: nowrap;
-  min-inline-size: 0;
-}
-
-.priority {
-  display: flex;
-  align-items: center;
-  justify-content: end;
-  white-space: nowrap;
-}
-
-.priority svg {
-  flex: 0 0 auto;
 }

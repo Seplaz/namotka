@@ -6,15 +6,14 @@
 .textarea {
   display: block;
   padding: 12px;
-  border: 2px solid var(--color-input-border);
+  /* border: 2px solid var(--color-input-border); */
   border-radius: 12px;
-  background-color: var(--color-surface-disabled);
+  background-color: var(--color-input-background);
   color: var(--color-text-primary);
   font-size: 16px;
   outline: none;
   transition:
-    border-color 150ms ease,
-    background-color 150ms ease;
+    /* border-color 150ms ease, */ background-color 150ms ease;
   resize: none;
   inline-size: 100%;
   min-inline-size: 0;
@@ -33,11 +32,17 @@
 }
 
 .textarea:hover {
-  border-color: var(--color-input-border-hover);
+  /* border-color: var(--color-input-border-hover); */
+  background-color: var(--color-input-background-hover);
 }
 
 .textarea:focus {
-  border-color: var(--color-input-border-focus);
+  /* border-color: var(--color-input-border-focus); */
+  background-color: var(--color-input-background-focus);
+}
+
+.textarea:disabled {
+  background-color: var(--color-input-background-disabled);
 }
 
 .counter {

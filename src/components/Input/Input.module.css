@@ -1,15 +1,33 @@
+.wrapper {
+  position: relative;
+  min-inline-size: 0;
+  inline-size: 100%;
+}
+
+.icon {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 12px;
+  display: flex;
+  align-items: center;
+  color: var(--color-text-secondary);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.wrapper:has(.icon) .input {
+  padding-inline-start: 40px;
+}
+
 .input {
   padding: 12px;
-  border: 2px solid var(--color-input-border);
   border-radius: 12px;
-  background-color: var(--color-surface-disabled);
+  background-color: var(--color-input-background);
   color: var(--color-text-primary);
   font-size: 16px;
   line-height: normal;
   outline: none;
-  transition:
-    border-color 150ms ease,
-    background-color 150ms ease;
+  transition: background-color 150ms ease;
   inline-size: 100%;
   min-inline-size: 0;
 }
@@ -20,11 +38,17 @@
 }
 
 .input:hover {
-  border-color: var(--color-input-border-hover);
+  /* border-color: var(--color-input-border-hover); */
+  background-color: var(--color-input-background-hover);
 }
 
 .input:focus {
-  border-color: var(--color-input-border-focus);
+  /* border-color: var(--color-input-border-focus); */
+  background-color: var(--color-input-background-focus);
+}
+
+.input:disabled {
+  background-color: var(--color-input-background-disabled);
 }
 
 .input[type='date'] {

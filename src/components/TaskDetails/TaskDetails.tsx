@@ -1,16 +1,14 @@
 import styles from '@/components/TaskDetails/TaskDetails.module.css';
 
 import { useState } from 'react';
-import { ArrowRight, Check, MoveRight, Undo2 } from 'lucide-react';
+import { ArrowRight, Check, Undo2 } from 'lucide-react';
 
 import { useToast } from '@/hooks/useToast';
 
 import type { Task } from '@/types/task';
 import type { Comment } from '@/types/comment';
 
-import { TaskStatus } from '@/components/TaskStatus/TaskStatus';
-import { TaskPriority } from '@/components/TaskPriority/TaskPriority';
-import { TaskSchedule } from '@/components/TaskSchedule/TaskSchedule';
+import { TaskHeading } from '@/components/TaskHeading/TaskHeading';
 import { CopyButton } from '@/components/CopyButton/CopyButton';
 import { Comments } from '@/components/Comments/Comments';
 import { Button } from '@/components/Button/Button';
@@ -129,48 +127,13 @@ export function TaskDetails({
 
   return (
     <section className={styles.details}>
-      {/* Шапка */}
-      <header className={styles.header}>
-        <span className={styles.number}># {task.task_number}</span>
-
-        <TaskStatus status={task.status} />
-      </header>
-
-      {/* Описание */}
-      <h2 className={styles.description}>{task.description}</h2>
-
-      {/* Дополнительная информация */}
-      <div className={styles.meta}>
-        <div className={styles.people}>
-          <span className={styles.creator}>
-            {task.creatorName ?? 'Неизвестный пользователь'}
-          </span>
-
-          <MoveRight size={16} aria-hidden="true" />
-
-          <span className={styles.assignee}>
-            {task.assigneeName ?? 'Не назначен'}
-          </span>
-        </div>
-
-        {task.scheduled_at && (
-          <div className={styles.schedule}>
-            <TaskSchedule scheduledAt={task.scheduled_at} />
-          </div>
-        )}
-
-        <span className={styles.priority}>
-          <TaskPriority priority={task.priority} />
-        </span>
-      </div>
+      <TaskHeading task={task} />
 
       <div className={styles.divider} />
 
-      {/* Информация о клиенте */}
       <section className={styles.client}>
         <div className={styles.field}>
           <span className={styles.label}>Название</span>
-
           <span className={styles.value} title={clientName}>
             {clientName}
           </span>
@@ -178,38 +141,31 @@ export function TaskDetails({
 
         <div className={styles.field}>
           <span className={styles.label}>ИНН</span>
-
-          <div className={styles.copy}>
-            <span>{inn || '—'}</span>
-
+          <span className={styles.value}>
+            {inn || '—'}
             {inn && <CopyButton value={inn} label="ИНН" />}
-          </div>
+          </span>
         </div>
 
         <div className={styles.field}>
           <span className={styles.label}>КПП</span>
-
-          <div className={styles.copy}>
-            <span>{kpp || '—'}</span>
-
+          <span className={styles.value}>
+            {kpp || '—'}
             {kpp && <CopyButton value={kpp} label="КПП" />}
-          </div>
+          </span>
         </div>
 
         <div className={styles.field}>
           <span className={styles.label}>Телефон</span>
-
-          <div className={styles.copy}>
-            <span>{task.phone}</span>
-
+          <span className={styles.value}>
+            {task.phone}
             <CopyButton value={task.phone} label="номер телефона" />
-          </div>
+          </span>
         </div>
       </section>
 
       <div className={styles.divider} />
 
-      {/* Комментарии */}
       <div className={styles.comments}>
         <Comments
           key={taskId}
@@ -223,7 +179,6 @@ export function TaskDetails({
         />
       </div>
 
-      {/* Действия */}
       {hasActions && (
         <div className={styles.actions}>
           {canStart && (
