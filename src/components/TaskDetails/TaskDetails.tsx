@@ -12,6 +12,7 @@ import { TaskHeading } from '@/components/TaskHeading/TaskHeading';
 import { CopyButton } from '@/components/CopyButton/CopyButton';
 import { Comments } from '@/components/Comments/Comments';
 import { Button } from '@/components/Button/Button';
+import { Confirm } from '@/components/Confirm/Confirm';
 
 type TaskDetailsProps = {
   task: Task | null;
@@ -40,6 +41,7 @@ export function TaskDetails({
 
   const [pendingAction, setPendingAction] = useState<PendingAction>(null);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
 
   if (!task) {
     return (
@@ -125,19 +127,20 @@ export function TaskDetails({
     );
   }
 
-  async function handleDeleteTask() {
+  function handleDeleteTask() {
     if (!onDeleteTask || isDeleting) return;
 
-    const confirmed = window.confirm(
-      `Удалить намотку "${task?.description}"? Все комментарии к ней также будут удалены.`,
-    );
+    setIsDeleteModalOpen(true);
+  }
 
-    if (!confirmed) return;
+  async function handleConfirmDelete() {
+    if (!onDeleteTask || isDeleting) return;
 
     try {
       setIsDeleting(true);
 
       await onDeleteTask(taskId);
+      setIsDeleteModalOpen(false);
     } catch (error) {
       console.error('Ошибка удаления намотки:', error);
 
@@ -246,6 +249,17 @@ export function TaskDetails({
             </Button>
           )}
         </div>
+      )}
+
+      {isDeleteModalOpen && (
+        <Confirm
+          title="Удалить намотку?"
+          description={`Намотка и все её комментарии будут удалены. Это действие нельзя отменить.`}
+          confirmText="Удалить намотку"
+          isLoading={isDeleting}
+          onConfirm={handleConfirmDelete}
+          onClose={() => setIsDeleteModalOpen(false)}
+        />
       )}
     </section>
   );
