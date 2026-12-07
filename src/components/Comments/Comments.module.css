@@ -75,7 +75,7 @@
 }
 
 .input {
-  padding-inline-end: 40px;
+  inline-size: 100%;
 }
 
 .submit {
