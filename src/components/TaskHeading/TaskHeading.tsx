@@ -10,10 +10,15 @@ import { TaskSchedule } from '@/components/TaskSchedule/TaskSchedule';
 
 type TaskHeadingProps = {
   task: Task;
+  compact?: boolean;
   showNumber?: boolean;
 };
 
-export function TaskHeading({ task, showNumber = false }: TaskHeadingProps) {
+export function TaskHeading({
+  task,
+  compact = false,
+  showNumber = false,
+}: TaskHeadingProps) {
   return (
     <>
       <div className={styles.header}>
@@ -21,7 +26,11 @@ export function TaskHeading({ task, showNumber = false }: TaskHeadingProps) {
           <span className={styles.number}># {task.task_number}</span>
         )}
 
-        <span className={styles.description}>{task.description}</span>
+        <span
+          className={`${styles.description} ${compact ? styles.compact : ''}`}
+        >
+          {task.description}
+        </span>
 
         <TaskStatus status={task.status} />
       </div>

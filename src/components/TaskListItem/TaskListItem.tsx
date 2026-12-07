@@ -24,7 +24,7 @@ export function TaskListItem({
       aria-label={`Выбрать намотку № ${task.task_number}`}
       onClick={() => onSelect(task.id)}
     >
-      <TaskHeading task={task} />
+      <TaskHeading task={task} compact />
     </button>
   );
 }
