@@ -99,6 +99,16 @@
 
   --color-danger: #fca5a5;
 
+  /* Task priorities */
+  --color-priority-low-bg: #292929;
+  --color-priority-low-text: #a3a3a3;
+
+  --color-priority-medium-bg: #1b2c50;
+  --color-priority-medium-text: #93c5fd;
+
+  --color-priority-high-bg: #3d301b;
+  --color-priority-high-text: #fcd38d;
+
   /* shadcn / Tailwind tokens */
   --background: var(--color-background);
   --foreground: var(--color-text-primary);

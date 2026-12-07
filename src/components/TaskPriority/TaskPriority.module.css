@@ -14,19 +14,16 @@
 }
 
 .low {
-  /* background-color: var(--color-status-new-bg); */
-  /* color: var(--color-status-new-text); */
-  color: var(--color-text-secondary);
+  /* background-color: var(--color-priority-low-bg); */
+  color: var(--color-priority-low-text);
 }
 
 .medium {
-  /* background-color: var(--color-status-in-progress-bg); */
-  /* color: var(--color-status-in-progress-text); */
-  color: var(--color-text-secondary);
+  /* background-color: var(--color-priority-medium-bg); */
+  color: var(--color-priority-medium-text);
 }
 
 .high {
-  /* background-color: var(--color-status-cancelled-bg); */
-  color: var(--color-status-cancelled-text);
-  /* color: var(--color-text-secondary); */
+  /* background-color: var(--color-priority-high-bg); */
+  color: var(--color-priority-high-text);
 }

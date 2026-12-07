@@ -27,3 +27,7 @@
 .item:focus-visible {
   outline: 2px solid var(--color-accent);
 }
+
+/* .item[data-priority='high'] {
+  box-shadow: inset 3px 0 var(--color-priority-high-text);
+} */
