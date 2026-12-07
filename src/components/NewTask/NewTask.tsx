@@ -386,7 +386,7 @@ export function NewTask({
               type="text"
               name="clientQuery"
               autoComplete="off"
-              placeholder="Введите ИНН, КПП или название организации"
+              placeholder="Введите ИНН или название организации"
               value={clientQuery}
               onChange={(event) => handleClientQueryChange(event.target.value)}
               onFocus={() => {
@@ -471,7 +471,7 @@ export function NewTask({
         </FormField>
 
         <FormField
-          label="Суть намотки"
+          label="Суть"
           htmlFor="description"
           error={validationErrors.description}
         >
@@ -493,7 +493,7 @@ export function NewTask({
           />
         </FormField>
 
-        <FormField label="Приоритет намотки" htmlFor="priority">
+        <FormField label="Приоритет" htmlFor="priority">
           <RadioGroup
             name="priority"
             value={priority}
@@ -503,7 +503,7 @@ export function NewTask({
         </FormField>
 
         <FormField
-          label="Кого будем наматывать?"
+          label="Исполнитель"
           htmlFor="specialist"
           error={specialistsError}
         >
@@ -515,10 +515,10 @@ export function NewTask({
             options={specialistOptions}
             placeholder={
               isLoadingSpecialists
-                ? 'Никого, общая намотка'
+                ? 'Никто, общая намотка'
                 : specialists.length === 0
-                  ? 'Нет доступных намотантов'
-                  : 'Никого, общая намотка'
+                  ? 'Нет доступных специалистов'
+                  : 'Никто, общая намотка'
             }
             disabled={
               isSubmitting || isLoadingSpecialists || specialists.length === 0
