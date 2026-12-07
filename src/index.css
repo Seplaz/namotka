@@ -6,6 +6,8 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  --font-family: Geist, system-ui, sans-serif;
+
   /* Backgrounds and surfaces */
   --color-background: #090909;
   --color-surface: #1c1c1c;
@@ -144,7 +146,7 @@
   --chart-4: #595959;
   --chart-5: #383838;
 
-  font-family: Geist, system-ui, sans-serif;
+  font-family: var(--font-family);
   color-scheme: dark;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -153,8 +155,8 @@
 }
 
 @theme inline {
-  --font-sans: Geist, system-ui, sans-serif;
-  --font-heading: Geist, system-ui, sans-serif;
+  --font-sans: var(--font-family);
+  --font-heading: var(--font-family);
 
   --color-foreground: var(--foreground);
 
@@ -220,14 +222,14 @@ body,
 }
 
 html {
-  font-family: Geist, system-ui, sans-serif;
+  font-family: var(--font-family);
 }
 
 body {
   margin: 0;
   background-color: var(--color-background);
   color: var(--color-text-primary);
-  font-family: Geist, system-ui, sans-serif;
+  font-family: var(--font-family);
 }
 
 #root {
