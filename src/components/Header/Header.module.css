@@ -10,7 +10,6 @@
 
 .logo {
   display: block;
-  /* inline-size: 100%; */
-  block-size: auto;
   user-select: none;
+  block-size: auto;
 }

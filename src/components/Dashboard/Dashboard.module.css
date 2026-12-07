@@ -1,24 +1,23 @@
 .dashboard {
+  overflow: hidden;
   min-inline-size: 0;
   min-block-size: 0;
-  overflow: hidden;
 }
 
 .content {
   display: grid;
+  gap: 24px;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   grid-template-rows: min-content minmax(0, 1fr);
   padding: 24px;
-  gap: 24px;
   min-inline-size: 0;
   min-block-size: 0;
-  block-size: 100%;
 }
 
 .toolbar {
   display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: 24px;
+  grid-template-columns: 1fr 1fr;
   grid-area: 1 / 1 / 2 / 3;
 }
 
@@ -27,6 +26,6 @@
 }
 
 .toolbar > button {
-  inline-size: fit-content;
   justify-self: end;
+  inline-size: fit-content;
 }

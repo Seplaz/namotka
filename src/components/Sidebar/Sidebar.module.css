@@ -1,11 +1,11 @@
 .sidebar {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   align-items: stretch;
+  justify-content: space-between;
   gap: 24px;
-  block-size: 100%;
   padding: 24px;
+  block-size: 100%;
   /* border-inline-end: 2px solid var(--color-border); */
 }
 
@@ -18,27 +18,27 @@
 .link {
   display: flex;
   align-items: center;
+  gap: 12px;
   padding: 12px;
   border-radius: 12px;
-  gap: 12px;
   color: var(--color-text-secondary);
   font-size: 16px;
   font-weight: 400;
-  text-decoration: none;
   line-height: normal;
+  text-decoration: none;
   transition:
     color 150ms ease,
     background-color 150ms ease;
 }
 
 .link:hover {
-  color: var(--color-text-primary);
   background-color: var(--color-surface-hover);
+  color: var(--color-text-primary);
 }
 
 .link.active {
-  color: var(--color-text-primary);
   background-color: var(--color-surface-selected);
+  color: var(--color-text-primary);
 }
 
 .link:focus-visible,
@@ -57,11 +57,11 @@
 }
 
 .username {
-  overflow: hidden;
   color: var(--color-text-secondary);
   font-size: 16px;
   text-overflow: ellipsis;
   white-space: nowrap;
+  overflow: hidden;
 }
 
 .logout {

@@ -2,6 +2,6 @@
   display: grid;
   flex: 1;
   grid-template-columns: minmax(0, 256px) minmax(0, 1fr);
-  min-block-size: 0;
   overflow: hidden;
+  min-block-size: 0;
 }

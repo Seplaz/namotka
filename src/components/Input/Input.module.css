@@ -6,13 +6,13 @@
 
 .icon {
   position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 12px;
   display: flex;
   align-items: center;
   color: var(--color-text-secondary);
   pointer-events: none;
   transform: translateY(-50%);
+  inset-block-start: 50%;
+  inset-inline-start: 12px;
 }
 
 .wrapper:has(.icon) .input {

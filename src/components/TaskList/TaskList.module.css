@@ -1,9 +1,9 @@
 .list {
   display: flex;
   flex-direction: column;
+  overflow: hidden;
   min-inline-size: 0;
   min-block-size: 0;
-  overflow: hidden;
 }
 
 .items {
@@ -12,11 +12,11 @@
   flex-direction: column;
   gap: 24px;
 
-  min-inline-size: 0;
-  min-block-size: 0;
-
   overflow-x: hidden;
   overflow-y: auto;
+
+  min-inline-size: 0;
+  min-block-size: 0;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -30,5 +30,12 @@
   flex: 1;
   align-items: center;
   justify-content: center;
+  border-radius: 24px;
+  background-color: var(--color-surface);
   min-block-size: 0;
+}
+
+.message {
+  color: var(--color-text-secondary);
+  font-size: 16px;
 }

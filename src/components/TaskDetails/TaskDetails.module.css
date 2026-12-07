@@ -15,9 +15,15 @@
   flex: 1;
   align-items: center;
   justify-content: center;
-  color: var(--color-text-secondary);
-  text-align: center;
+  border-radius: 24px;
+  background-color: var(--color-surface);
+  min-block-size: 0;
   block-size: 100%;
+}
+
+.message {
+  color: var(--color-text-placeholder);
+  font-size: 16px;
 }
 
 .divider {
@@ -29,8 +35,8 @@
 
 .client {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   min-inline-size: 0;
 }
 
@@ -50,8 +56,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  min-inline-size: 0;
   font-size: 12px;
+  min-inline-size: 0;
   overflow-wrap: anywhere;
 }
 

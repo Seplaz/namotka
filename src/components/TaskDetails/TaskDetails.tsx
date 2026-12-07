@@ -41,7 +41,7 @@ export function TaskDetails({
     return (
       <section className={styles.details}>
         <div className={styles.empty}>
-          <p>Выберите намотку из списка</p>
+          <p className={styles.message}>Выберите намотку из списка</p>
         </div>
       </section>
     );
