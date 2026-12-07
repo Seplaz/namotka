@@ -244,7 +244,7 @@ function App() {
                   )
                 }
               >
-                <Route path="/dashboard" element={<DashboardPage />} />
+                <Route path="/dashboard" element={<DashboardPage userId={session!.user.id} />} />
                 <Route path="/archive" element={<ArchivePage />} />
               </Route>
 

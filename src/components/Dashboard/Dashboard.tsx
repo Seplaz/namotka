@@ -21,6 +21,7 @@ import {
 } from '@/components/NewTask/NewTask.types';
 
 type DashboardProps = {
+  userId: string;
   tasks: Task[];
   onCreateTask: (data: NewTaskData) => Promise<void>;
   onStartTask: (taskId: string) => Promise<void>;
@@ -28,6 +29,7 @@ type DashboardProps = {
   onCompleteTask: (taskId: string) => Promise<void>;
   commentsByTask: Record<string, Comment[]>;
   onAddComment: (taskId: string, content: string) => Promise<void>;
+  onDeleteTask: (taskId: string) => Promise<void>;
 };
 
 const NewTask = lazy(() =>
@@ -37,6 +39,7 @@ const NewTask = lazy(() =>
 );
 
 export function Dashboard({
+  userId,
   tasks,
   onCreateTask,
   onStartTask,
@@ -44,6 +47,7 @@ export function Dashboard({
   onCompleteTask,
   commentsByTask,
   onAddComment,
+  onDeleteTask,
 }: DashboardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -135,11 +139,13 @@ export function Dashboard({
 
         <TaskDetails
           task={selectedTask}
+          userId={userId}
           comments={selectedTask ? (commentsByTask[selectedTask.id] ?? []) : []}
           onStartTask={onStartTask}
           onReturnTask={onReturnTask}
           onCompleteTask={onCompleteTask}
           onAddComment={onAddComment}
+          onDeleteTask={onDeleteTask}
         />
       </div>
 

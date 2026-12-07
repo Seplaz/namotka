@@ -1,0 +1,79 @@
+.menu {
+  position: relative;
+  display: flex;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 24px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease;
+  inline-size: 28px;
+  block-size: 28px;
+}
+
+.trigger:hover:not(:disabled) {
+  background-color: var(--color-surface-hover);
+  color: var(--color-text-primary);
+}
+
+.trigger:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.trigger:focus-visible,
+.item:focus-visible {
+  outline: 2px solid var(--color-input-border-focus);
+  outline-offset: 2px;
+}
+
+.dropdown {
+  position: absolute;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 12px;
+  background-color: var(--color-input-background);
+  box-shadow:
+    0 8px 24px rgb(0 0 0 / 25%),
+    0 2px 6px rgb(0 0 0 / 15%);
+  min-inline-size: 172px;
+  inset-block-start: calc(100% + 4px);
+  inset-inline-end: 0;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: 12px;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+  inline-size: 100%;
+}
+
+.item:hover {
+  background-color: var(--color-input-background-hover);
+}
+
+.danger {
+  color: var(--color-danger, #ef4444);
+}

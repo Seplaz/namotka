@@ -4,6 +4,7 @@ import { Loader } from '@/components/Loader/Loader';
 import { supabase } from '@/lib/supabase';
 import {
   createTask,
+  deleteTask,
   getTasks,
   updateTaskStatus,
   type NewTaskData,
@@ -29,7 +30,11 @@ function groupCommentsByTask(comments: Comment[]): Record<string, Comment[]> {
   }, {});
 }
 
-export function DashboardPage() {
+type DashboardPageProps = {
+  userId: string;
+};
+
+export function DashboardPage({ userId }: DashboardPageProps) {
   const { showToast } = useToast();
 
   const [tasks, setTasks] = useState<Task[]>([]);
@@ -170,6 +175,26 @@ export function DashboardPage() {
     }
   }
 
+  async function handleDeleteTask(taskId: string) {
+    await deleteTask(taskId);
+
+    const nextTasks = tasksRef.current.filter((task) => task.id !== taskId);
+
+    tasksRef.current = nextTasks;
+    setTasks(nextTasks);
+
+    setCommentsByTask((current) => {
+      const next = { ...current };
+      delete next[taskId];
+      return next;
+    });
+
+    showToast({
+      type: 'success',
+      message: 'Намотка удалена',
+    });
+  }
+
   function applyUpdatedTask(updatedTask: Task) {
     const isDashboardTask = DASHBOARD_STATUSES.some(
       (status) => status === updatedTask.status,
@@ -244,6 +269,7 @@ export function DashboardPage() {
 
   return (
     <Dashboard
+      userId={userId}
       tasks={tasks}
       commentsByTask={commentsByTask}
       onCreateTask={handleCreateTask}
@@ -251,6 +277,7 @@ export function DashboardPage() {
       onReturnTask={handleReturnTask}
       onCompleteTask={handleCompleteTask}
       onAddComment={handleAddComment}
+      onDeleteTask={handleDeleteTask}
     />
   );
 }

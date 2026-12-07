@@ -7,18 +7,27 @@ import { MoveRight } from 'lucide-react';
 import { TaskStatus } from '@/components/TaskStatus/TaskStatus';
 import { TaskPriority } from '@/components/TaskPriority/TaskPriority';
 import { TaskSchedule } from '@/components/TaskSchedule/TaskSchedule';
+import { ActionsMenu } from '@/components/ActionsMenu/ActionsMenu';
 
 type TaskHeadingProps = {
   task: Task;
   compact?: boolean;
   showNumber?: boolean;
+  userId?: string;
+  onEdit?: () => void;
+  onDelete?: () => void;
 };
 
 export function TaskHeading({
   task,
   compact = false,
   showNumber = false,
+  userId,
+  onEdit,
+  onDelete,
 }: TaskHeadingProps) {
+  const canManage = Boolean(userId && userId === task.created_by && onDelete);
+
   return (
     <>
       <div className={styles.header}>
@@ -32,7 +41,13 @@ export function TaskHeading({
           {task.description}
         </span>
 
-        <TaskStatus status={task.status} />
+        <div className={styles.controls}>
+          <TaskStatus status={task.status} />
+
+          {canManage && onDelete && (
+            <ActionsMenu onEdit={onEdit} onDelete={onDelete} />
+          )}
+        </div>
       </div>
 
       <div className={styles.content}>

@@ -15,28 +15,32 @@ import { Button } from '@/components/Button/Button';
 
 type TaskDetailsProps = {
   task: Task | null;
+  userId: string;
   comments: Comment[];
   onStartTask?: (taskId: string) => Promise<void>;
   onReturnTask?: (taskId: string) => Promise<void>;
   onCompleteTask?: (taskId: string) => Promise<void>;
   onAddComment?: (taskId: string, content: string) => Promise<void>;
+  onDeleteTask?: (taskId: string) => Promise<void>;
 };
 
 type PendingAction = 'start' | 'return' | 'complete' | null;
 
 export function TaskDetails({
   task,
+  userId,
   comments,
   onStartTask,
   onReturnTask,
   onCompleteTask,
   onAddComment,
+  onDeleteTask,
 }: TaskDetailsProps) {
   const { showToast } = useToast();
 
   const [pendingAction, setPendingAction] = useState<PendingAction>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
-  // Пустое состояние
   if (!task) {
     return (
       <section className={styles.details}>
@@ -49,24 +53,20 @@ export function TaskDetails({
 
   const taskId = task.id;
 
-  // Статус задачи
   const isNew = task.status === 'new';
   const isWaiting = task.status === 'waiting';
   const isInProgress = task.status === 'in_progress';
 
-  // Доступные действия
   const canStart = (isNew || isWaiting) && Boolean(onStartTask);
   const canReturn = isInProgress && Boolean(onReturnTask);
   const canComplete = isInProgress && Boolean(onCompleteTask);
 
   const hasActions = canStart || canReturn || canComplete;
 
-  // Данные клиента
   const clientName = task.client?.name ?? 'Клиент не указан';
   const inn = task.client?.inn ?? '';
   const kpp = task.client?.kpp ?? '';
 
-  // Универсальная обработка действий
   async function performAction(
     action: Exclude<PendingAction, null>,
     callback: ((taskId: string) => Promise<void>) | undefined,
@@ -125,9 +125,38 @@ export function TaskDetails({
     );
   }
 
+  async function handleDeleteTask() {
+    if (!onDeleteTask || isDeleting) return;
+
+    const confirmed = window.confirm(
+      `Удалить намотку "${task?.description}"? Все комментарии к ней также будут удалены.`,
+    );
+
+    if (!confirmed) return;
+
+    try {
+      setIsDeleting(true);
+
+      await onDeleteTask(taskId);
+    } catch (error) {
+      console.error('Ошибка удаления намотки:', error);
+
+      showToast({
+        type: 'error',
+        message: 'Не удалось удалить намотку',
+      });
+    } finally {
+      setIsDeleting(false);
+    }
+  }
+
   return (
     <section className={styles.details}>
-      <TaskHeading task={task} />
+      <TaskHeading
+        task={task}
+        userId={userId}
+        onDelete={onDeleteTask ? handleDeleteTask : undefined}
+      />
 
       <div className={styles.divider} />
 

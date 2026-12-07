@@ -23,6 +23,22 @@ type CommentRow = Pick<
 
 const MAX_COMMENT_LENGTH = 1000;
 
+function normalizeCommentContent(content: string): string {
+  const trimmedContent = content.trim();
+
+  if (!trimmedContent) {
+    throw new Error('Комментарий не может быть пустым.');
+  }
+
+  if (trimmedContent.length > MAX_COMMENT_LENGTH) {
+    throw new Error(
+      `Комментарий не может быть длиннее ${MAX_COMMENT_LENGTH} символов.`,
+    );
+  }
+
+  return trimmedContent;
+}
+
 function mapCommentToComment(comment: CommentRow): Comment {
   const authorName = [comment.author?.first_name, comment.author?.last_name]
     .filter(Boolean)
@@ -61,17 +77,7 @@ export async function createComment(
   taskId: string,
   content: string,
 ): Promise<Comment> {
-  const trimmedContent = content.trim();
-
-  if (!trimmedContent) {
-    throw new Error('Комментарий не может быть пустым.');
-  }
-
-  if (trimmedContent.length > MAX_COMMENT_LENGTH) {
-    throw new Error(
-      `Комментарий не может быть длиннее ${MAX_COMMENT_LENGTH} символов.`,
-    );
-  }
+  const trimmedContent = normalizeCommentContent(content);
 
   const { data, error } = await supabase
     .from('comments')
@@ -85,4 +91,31 @@ export async function createComment(
   if (error) throw error;
 
   return mapCommentToComment(data as CommentRow);
+}
+
+export async function updateComment(
+  commentId: string,
+  content: string,
+): Promise<Comment> {
+  const trimmedContent = normalizeCommentContent(content);
+
+  const { data, error } = await supabase
+    .from('comments')
+    .update({ content: trimmedContent })
+    .eq('id', commentId)
+    .select(COMMENT_SELECT)
+    .single();
+
+  if (error) throw error;
+
+  return mapCommentToComment(data as CommentRow);
+}
+
+export async function deleteComment(commentId: string): Promise<void> {
+  const { error } = await supabase
+    .from('comments')
+    .delete()
+    .eq('id', commentId);
+
+  if (error) throw error;
 }

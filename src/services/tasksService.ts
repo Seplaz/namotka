@@ -72,6 +72,15 @@ export type NewTaskData = {
   priority: TaskPriority;
 };
 
+export type UpdateTaskData = {
+  clientId: string;
+  phone: string;
+  description: string;
+  priority: TaskPriority;
+  assignedTo: string | null;
+  scheduledAt: string | null;
+};
+
 function formatFullName(profile: ProfileName | null): string | null {
   if (!profile) return null;
 
@@ -114,6 +123,18 @@ function mapTaskToTask(task: TaskRow): Task {
   };
 }
 
+async function getTaskById(taskId: string): Promise<Task> {
+  const { data, error } = await supabase
+    .from('tasks')
+    .select(TASK_SELECT)
+    .eq('id', taskId)
+    .single();
+
+  if (error) throw error;
+
+  return mapTaskToTask(data as unknown as TaskRow);
+}
+
 export async function createTask(data: NewTaskData): Promise<void> {
   const { error } = await supabase.rpc('create_task', {
     p_client_id: data.clientId,
@@ -124,6 +145,31 @@ export async function createTask(data: NewTaskData): Promise<void> {
     p_priority: data.priority,
     p_scheduled_at: data.scheduledAt ?? undefined,
   });
+
+  if (error) throw error;
+}
+
+export async function updateTask(
+  taskId: string,
+  data: UpdateTaskData,
+): Promise<Task> {
+  const { error } = await supabase.rpc('update_task', {
+    p_task_id: taskId,
+    p_client_id: data.clientId,
+    p_phone: data.phone,
+    p_description: data.description,
+    p_priority: data.priority,
+    p_assigned_to: data.assignedTo ?? undefined,
+    p_scheduled_at: data.scheduledAt ?? undefined,
+  });
+
+  if (error) throw error;
+
+  return getTaskById(taskId);
+}
+
+export async function deleteTask(taskId: string): Promise<void> {
+  const { error } = await supabase.from('tasks').delete().eq('id', taskId);
 
   if (error) throw error;
 }
@@ -157,13 +203,5 @@ export async function updateTaskStatus(
 
   if (error) throw error;
 
-  const { data, error: taskError } = await supabase
-    .from('tasks')
-    .select(TASK_SELECT)
-    .eq('id', taskId)
-    .single();
-
-  if (taskError) throw taskError;
-
-  return mapTaskToTask(data as unknown as TaskRow);
+  return getTaskById(taskId);
 }

@@ -24,6 +24,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string
@@ -60,6 +61,7 @@ export type Database = {
           id: string
           task_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -100,6 +102,7 @@ export type Database = {
           role: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           first_name: string
@@ -136,6 +139,7 @@ export type Database = {
           task_number: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assigned_to?: string | null
           assignment_origin?: string | null
@@ -256,6 +260,56 @@ export type Database = {
           kpp: string
           name: string
         }[]
+      }
+      update_comment: {
+        Args: { p_comment_id: string; p_content: string }
+        Returns: {
+          content: string
+          created_at: string
+          created_by: string
+          id: string
+          task_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "comments"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      update_task: {
+        Args: {
+          p_assigned_to?: string
+          p_client_id: string
+          p_description: string
+          p_phone: string
+          p_priority: string
+          p_scheduled_at?: string
+          p_task_id: string
+        }
+        Returns: {
+          assigned_to: string | null
+          assignment_origin: string | null
+          assignment_type: string
+          client_id: string
+          contact_name: string | null
+          created_at: string
+          created_by: string
+          description: string
+          id: string
+          phone: string
+          priority: string
+          scheduled_at: string | null
+          status: string
+          task_number: number
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "tasks"
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
     }
     Enums: {
