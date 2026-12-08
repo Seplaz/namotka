@@ -25,7 +25,11 @@ function groupCommentsByTask(comments: Comment[]): Record<string, Comment[]> {
   }, {});
 }
 
-export function ArchivePage() {
+type ArchivePageProps = {
+  userId: string;
+}
+
+export function ArchivePage({ userId }: ArchivePageProps) {
   const { showToast } = useToast();
 
   const [tasks, setTasks] = useState<Task[]>([]);
@@ -156,5 +160,5 @@ export function ArchivePage() {
     );
   }
 
-  return <Archive tasks={tasks} commentsByTask={commentsByTask} />;
+  return <Archive userId={userId} tasks={tasks} commentsByTask={commentsByTask} />;
 }

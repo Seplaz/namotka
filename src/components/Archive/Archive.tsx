@@ -11,11 +11,12 @@ import { TaskDetails } from '@/components/TaskDetails/TaskDetails';
 import { Search } from 'lucide-react';
 
 type ArchiveProps = {
+  userId: string;
   tasks: Task[];
   commentsByTask: Record<string, Comment[]>;
 };
 
-export function Archive({ tasks, commentsByTask }: ArchiveProps) {
+export function Archive({ userId, tasks, commentsByTask }: ArchiveProps) {
   const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -78,6 +79,7 @@ export function Archive({ tasks, commentsByTask }: ArchiveProps) {
         />
 
         <TaskDetails
+          userId={userId}
           task={selectedTask}
           comments={selectedTask ? (commentsByTask[selectedTask.id] ?? []) : []}
         />
