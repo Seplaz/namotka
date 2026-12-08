@@ -1,6 +1,6 @@
 import type { TaskPriority } from '@/types/task';
 
-export type NewTaskDraft = {
+export type TaskFormDraft = {
   clientQuery: string;
   contactName: string;
   phone: string;
@@ -12,7 +12,7 @@ export type NewTaskDraft = {
   specialistId: string;
 };
 
-export const initialTaskDraft: NewTaskDraft = {
+export const initialTaskDraft: TaskFormDraft = {
   clientQuery: '',
   contactName: '',
   phone: '',

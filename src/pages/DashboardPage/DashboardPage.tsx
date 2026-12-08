@@ -3,11 +3,9 @@ import { Dashboard } from '@/components/Dashboard/Dashboard';
 import { Loader } from '@/components/Loader/Loader';
 import { supabase } from '@/lib/supabase';
 import {
-  createTask,
   deleteTask,
   getTasks,
   updateTaskStatus,
-  type NewTaskData,
 } from '@/services/tasksService';
 import type { Task } from '@/types/task';
 import { useToast } from '@/hooks/useToast';
@@ -157,22 +155,17 @@ export function DashboardPage({ userId }: DashboardPageProps) {
     };
   }, [showToast, retryKey]);
 
-  async function handleCreateTask(data: NewTaskData) {
-    await createTask(data);
+  async function handleTaskCreated() {
+    const loadedTasks = await getTasks(DASHBOARD_STATUSES);
 
-    try {
-      const latestTasks = await getTasks(DASHBOARD_STATUSES);
+    tasksRef.current = loadedTasks;
+    setTasks(loadedTasks);
 
-      tasksRef.current = latestTasks;
-      setTasks(latestTasks);
-    } catch (error) {
-      console.error('Намотка создана, но не удалось обновить список:', error);
+    const loadedComments = await getComments(
+      loadedTasks.map((task) => task.id),
+    );
 
-      showToast({
-        type: 'error',
-        message: 'Намотка создана, но список не удалось обновить',
-      });
-    }
+    setCommentsByTask(groupCommentsByTask(loadedComments));
   }
 
   async function handleDeleteTask(taskId: string) {
@@ -216,6 +209,10 @@ export function DashboardPage({ userId }: DashboardPageProps) {
         return next;
       });
     }
+  }
+
+  function handleTaskUpdated(updatedTask: Task) {
+    applyUpdatedTask(updatedTask);
   }
 
   async function handleStartTask(taskId: string) {
@@ -272,12 +269,13 @@ export function DashboardPage({ userId }: DashboardPageProps) {
       userId={userId}
       tasks={tasks}
       commentsByTask={commentsByTask}
-      onCreateTask={handleCreateTask}
+      onTaskCreated={handleTaskCreated}
       onStartTask={handleStartTask}
       onReturnTask={handleReturnTask}
       onCompleteTask={handleCompleteTask}
       onAddComment={handleAddComment}
       onDeleteTask={handleDeleteTask}
+      onTaskUpdated={handleTaskUpdated}
     />
   );
 }

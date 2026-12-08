@@ -1,12 +1,15 @@
 import styles from '@/components/Dashboard/Dashboard.module.css';
 
-import { lazy, Suspense, useState } from 'react';
+import { Suspense, useState } from 'react';
 import { AnimatePresence } from 'motion/react';
 import { Plus, Search } from 'lucide-react';
 
 import type { Task } from '@/types/task';
 import type { Comment } from '@/types/comment';
-import type { NewTaskData } from '@/services/tasksService';
+import {
+  initialTaskDraft,
+  type TaskFormDraft,
+} from '@/components/TaskForm/TaskForm.types';
 
 import { TaskList } from '@/components/TaskList/TaskList';
 import { TaskDetails } from '@/components/TaskDetails/TaskDetails';
@@ -15,49 +18,39 @@ import { Modal } from '@/components/Modal/Modal';
 import { Input } from '@/components/Input/Input';
 import { Loader } from '@/components/Loader/Loader';
 
-import {
-  initialTaskDraft,
-  type NewTaskDraft,
-} from '@/components/NewTask/NewTask.types';
+import { NewTask } from '@/components/NewTask/NewTask';
 
 type DashboardProps = {
   userId: string;
   tasks: Task[];
-  onCreateTask: (data: NewTaskData) => Promise<void>;
+  onTaskCreated: () => Promise<void>;
   onStartTask: (taskId: string) => Promise<void>;
   onReturnTask: (taskId: string) => Promise<void>;
   onCompleteTask: (taskId: string) => Promise<void>;
   commentsByTask: Record<string, Comment[]>;
   onAddComment: (taskId: string, content: string) => Promise<void>;
   onDeleteTask: (taskId: string) => Promise<void>;
+  onTaskUpdated: (task: Task) => void;
 };
-
-const NewTask = lazy(() =>
-  import('@/components/NewTask/NewTask').then((module) => ({
-    default: module.NewTask,
-  })),
-);
 
 export function Dashboard({
   userId,
   tasks,
-  onCreateTask,
+  onTaskCreated,
   onStartTask,
   onReturnTask,
   onCompleteTask,
   commentsByTask,
   onAddComment,
   onDeleteTask,
+  onTaskUpdated,
 }: DashboardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
-
   const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
-
-  const [taskDraft, setTaskDraft] = useState<NewTaskDraft>({
+  const [searchQuery, setSearchQuery] = useState('');
+  const [newTaskDraft, setNewTaskDraft] = useState<TaskFormDraft>({
     ...initialTaskDraft,
   });
-
-  const [searchQuery, setSearchQuery] = useState('');
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
@@ -146,18 +139,19 @@ export function Dashboard({
           onCompleteTask={onCompleteTask}
           onAddComment={onAddComment}
           onDeleteTask={onDeleteTask}
+          onTaskUpdated={onTaskUpdated}
         />
       </div>
 
       <AnimatePresence>
         {isModalOpen && (
-          <Modal onClose={handleCloseModal} titleId="new-task-title">
+          <Modal onClose={handleCloseModal} titleId="task-form-title">
             <Suspense fallback={<Loader />}>
               <NewTask
-                draft={taskDraft}
-                onDraftChange={setTaskDraft}
+                draft={newTaskDraft}
+                onDraftChange={setNewTaskDraft}
+                onTaskCreated={onTaskCreated}
                 onClose={handleCloseModal}
-                onSubmit={onCreateTask}
               />
             </Suspense>
           </Modal>

@@ -195,6 +195,8 @@ function App() {
     accessMessage = 'У вашей учётной записи нет доступа к CRM.';
   }
 
+  const userId = session?.user.id;
+
   return (
     <>
       <Header isAuthenticated={isAuthenticated} />
@@ -234,7 +236,7 @@ function App() {
 
               <Route
                 element={
-                  isAuthenticated ? (
+                  isAuthenticated && userId ? (
                     <AuthenticatedLayout
                       fullName={profile ? formatFullName(profile) : ''}
                       onLogout={handleLogout}
@@ -246,11 +248,24 @@ function App() {
               >
                 <Route
                   path="/dashboard"
-                  element={<DashboardPage userId={session!.user.id} />}
+                  element={
+                    userId ? (
+                      <DashboardPage userId={userId} />
+                    ) : (
+                      <Navigate to="/login" replace />
+                    )
+                  }
                 />
+
                 <Route
                   path="/archive"
-                  element={<ArchivePage userId={session!.user.id} />}
+                  element={
+                    userId ? (
+                      <ArchivePage userId={userId} />
+                    ) : (
+                      <Navigate to="/login" replace />
+                    )
+                  }
                 />
               </Route>
 

@@ -13,6 +13,8 @@ import { CopyButton } from '@/components/CopyButton/CopyButton';
 import { Comments } from '@/components/Comments/Comments';
 import { Button } from '@/components/Button/Button';
 import { Confirm } from '@/components/Confirm/Confirm';
+import { Modal } from '@/components/Modal/Modal';
+import { EditTask } from '@/components/EditTask/EditTask';
 
 type TaskDetailsProps = {
   task: Task | null;
@@ -23,6 +25,7 @@ type TaskDetailsProps = {
   onCompleteTask?: (taskId: string) => Promise<void>;
   onAddComment?: (taskId: string, content: string) => Promise<void>;
   onDeleteTask?: (taskId: string) => Promise<void>;
+  onTaskUpdated?: (task: Task) => void | Promise<void>;
 };
 
 type PendingAction = 'start' | 'return' | 'complete' | null;
@@ -36,10 +39,12 @@ export function TaskDetails({
   onCompleteTask,
   onAddComment,
   onDeleteTask,
+  onTaskUpdated,
 }: TaskDetailsProps) {
   const { showToast } = useToast();
 
   const [pendingAction, setPendingAction] = useState<PendingAction>(null);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
 
@@ -54,6 +59,17 @@ export function TaskDetails({
   }
 
   const taskId = task.id;
+
+  const canEdit =
+    userId === task.created_by &&
+    ['new', 'waiting', 'in_progress'].includes(task.status) &&
+    Boolean(onTaskUpdated);
+
+  function handleEditTask() {
+    if (canEdit) {
+      setIsEditModalOpen(true);
+    }
+  }
 
   const isNew = task.status === 'new';
   const isWaiting = task.status === 'waiting';
@@ -158,6 +174,7 @@ export function TaskDetails({
       <TaskHeading
         task={task}
         userId={userId}
+        onEdit={canEdit ? handleEditTask : undefined}
         onDelete={onDeleteTask ? handleDeleteTask : undefined}
       />
 
@@ -207,7 +224,10 @@ export function TaskDetails({
               ? (content) => onAddComment(taskId, content)
               : undefined
           }
-          canAddComment={task.status !== 'completed' && Boolean(onAddComment)}
+          canAddComment={
+            ['new', 'waiting', 'in_progress'].includes(task.status) &&
+            Boolean(onAddComment)
+          }
         />
       </div>
 
@@ -249,6 +269,19 @@ export function TaskDetails({
             </Button>
           )}
         </div>
+      )}
+
+      {isEditModalOpen && onTaskUpdated && (
+        <Modal
+          onClose={() => setIsEditModalOpen(false)}
+          titleId="task-form-title"
+        >
+          <EditTask
+            task={task}
+            onClose={() => setIsEditModalOpen(false)}
+            onUpdated={onTaskUpdated}
+          />
+        </Modal>
       )}
 
       {isDeleteModalOpen && (

@@ -48,7 +48,7 @@
   z-index: 20;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
   padding: 6px;
 
   border: none;
@@ -60,7 +60,7 @@
     0 8px 24px rgb(0 0 0 / 25%),
     0 2px 6px rgb(0 0 0 / 15%);
 
-  min-inline-size: 172px;
+  min-inline-size: 128px;
 
   inset-block-start: calc(100% + 4px);
   inset-inline-end: 0;
@@ -71,18 +71,15 @@
 .item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px;
+  gap: 12px;
+  padding: 6px 12px;
 
   border: none;
   border-radius: 6px;
   background-color: transparent;
   color: var(--color-text-primary);
-
-  font: inherit;
   font-size: 14px;
   text-align: start;
-
   cursor: pointer;
   user-select: none;
   outline: none;
@@ -114,7 +111,7 @@
 @keyframes menu-in {
   from {
     opacity: 0;
-    transform: translateY(-4px) scale(0.98);
+    transform: translateY(-6px) scale(0.98);
   }
 
   to {

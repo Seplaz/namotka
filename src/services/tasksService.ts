@@ -62,7 +62,7 @@ type TaskRow = Pick<
   assignee: ProfileName | null;
 };
 
-export type NewTaskData = {
+export type TaskFormData = {
   clientId: string;
   contactName: string;
   phone: string;
@@ -135,7 +135,7 @@ async function getTaskById(taskId: string): Promise<Task> {
   return mapTaskToTask(data as unknown as TaskRow);
 }
 
-export async function createTask(data: NewTaskData): Promise<void> {
+export async function createTask(data: TaskFormData): Promise<void> {
   const { error } = await supabase.rpc('create_task', {
     p_client_id: data.clientId,
     p_contact_name: data.contactName.trim() || undefined,
