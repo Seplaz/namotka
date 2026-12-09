@@ -12,6 +12,7 @@
 }
 
 .title {
+  color: var(--color-text-secondary);
   font-size: 12px;
   font-weight: 500;
 }

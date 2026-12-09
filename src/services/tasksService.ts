@@ -20,6 +20,7 @@ const TASK_SELECT = `
   priority,
   scheduled_at,
   created_at,
+  updated_at,
   created_by,
   assigned_to,
   client:clients!tasks_client_id_fkey(
@@ -54,6 +55,7 @@ type TaskRow = Pick<
   | 'priority'
   | 'scheduled_at'
   | 'created_at'
+  | 'updated_at'
   | 'created_by'
   | 'assigned_to'
 > & {
@@ -116,6 +118,7 @@ function mapTaskToTask(task: TaskRow): Task {
     priority: task.priority,
     scheduled_at: task.scheduled_at,
     created_at: task.created_at,
+    updated_at: task.updated_at,
     created_by: task.created_by,
     assigned_to: task.assigned_to,
     creatorName: formatFullName(task.creator),

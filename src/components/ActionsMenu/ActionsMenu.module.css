@@ -89,6 +89,7 @@
     background-color 120ms ease;
 
   inline-size: 100%;
+  line-height: normal;
 }
 
 .item:hover {

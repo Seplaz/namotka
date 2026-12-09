@@ -2,7 +2,8 @@ import styles from '@/components/TaskHeading/TaskHeading.module.css';
 
 import type { Task } from '@/types/task';
 
-import { MoveRight } from 'lucide-react';
+import { MoveRight, Clock3, History } from 'lucide-react';
+import { formatDateTime } from '@/utils/date';
 
 import { TaskStatus } from '@/components/TaskStatus/TaskStatus';
 import { TaskPriority } from '@/components/TaskPriority/TaskPriority';
@@ -13,6 +14,7 @@ type TaskHeadingProps = {
   task: Task;
   compact?: boolean;
   showNumber?: boolean;
+  showTimestamp?: boolean;
   userId?: string;
   onEdit?: () => void;
   onDelete?: () => void;
@@ -22,11 +24,16 @@ export function TaskHeading({
   task,
   compact = false,
   showNumber = false,
+  showTimestamp = false,
   userId,
   onEdit,
   onDelete,
 }: TaskHeadingProps) {
   const canManage = Boolean(userId && userId === task.created_by && onDelete);
+  const isUpdated =
+    new Date(task.updated_at).getTime() > new Date(task.created_at).getTime();
+
+  const timestamp = isUpdated ? task.updated_at : task.created_at;
 
   return (
     <>
@@ -51,15 +58,28 @@ export function TaskHeading({
       </div>
 
       <div className={styles.content}>
-        {task.client ? (
-          <span className={styles.client}>
-            <span className={styles.name}>{task.client.name}</span>
-            <span className={styles.details}>
-              {`, ${task.client.inn}${task.client.kpp ? `‑${task.client.kpp}` : ''}`}
-            </span>
+        {showTimestamp ? (
+          <span className={styles.timestamp}>
+            {isUpdated ? (
+              <History size={16} aria-hidden="true" />
+            ) : (
+              <Clock3 size={16} aria-hidden="true" />
+            )}
+            {isUpdated ? 'Изменена' : 'Создана'} {formatDateTime(timestamp)}
           </span>
         ) : (
-          <span className={styles.client}>Клиент не указан</span>
+          <>
+            {task.client ? (
+              <span className={styles.client}>
+                <span className={styles.name}>{task.client.name}</span>
+                <span className={styles.details}>
+                  {`, ${task.client.inn}${task.client.kpp ? `‑${task.client.kpp}` : ''}`}
+                </span>
+              </span>
+            ) : (
+              <span className={styles.client}>Клиент не указан</span>
+            )}
+          </>
         )}
 
         {task.scheduled_at && (

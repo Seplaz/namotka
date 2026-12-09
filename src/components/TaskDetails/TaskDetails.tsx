@@ -174,6 +174,7 @@ export function TaskDetails({
       <TaskHeading
         task={task}
         userId={userId}
+        showTimestamp
         onEdit={canEdit ? handleEditTask : undefined}
         onDelete={onDeleteTask ? handleDeleteTask : undefined}
       />

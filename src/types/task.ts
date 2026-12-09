@@ -32,6 +32,7 @@ export type Task = {
   priority: TaskPriority;
   scheduled_at: string | null;
   created_at: string;
+  updated_at: string;
   created_by: string;
   assigned_to: string | null;
   creatorName: string | null;
