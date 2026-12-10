@@ -138,20 +138,40 @@ export function DashboardPage({ userId }: DashboardPageProps) {
           }
         },
       )
+      // .on(
+      //   'postgres_changes',
+      //   {
+      //     event: '*',
+      //     schema: 'public',
+      //     table: 'comments',
+      //   },
+      //   async () => {
+      //     const taskIds = tasksRef.current.map((task) => task.id);
+      //     await refreshComments(taskIds);
+      //   },
+      // )
+      // .subscribe((status) => {
+      //   console.log('Dashboard Realtime status:', status);
+      // });
       .on(
         'postgres_changes',
         {
           event: '*',
           schema: 'public',
-          table: 'comments',
+          table: 'tasks',
         },
-        async () => {
-          const taskIds = tasksRef.current.map((task) => task.id);
-          await refreshComments(taskIds);
+        async (payload) => {
+          console.log('Получено событие tasks:', payload);
+
+          await refreshTasks();
         },
       )
-      .subscribe((status) => {
+      .subscribe((status, error) => {
         console.log('Dashboard Realtime status:', status);
+
+        if (error) {
+          console.error('Dashboard Realtime error:', error);
+        }
       });
 
     return () => {
