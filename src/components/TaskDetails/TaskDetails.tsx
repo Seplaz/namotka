@@ -24,6 +24,8 @@ type TaskDetailsProps = {
   onReturnTask?: (taskId: string) => Promise<void>;
   onCompleteTask?: (taskId: string) => Promise<void>;
   onAddComment?: (taskId: string, content: string) => Promise<void>;
+  onEditComment?: (commentId: string, content: string) => Promise<void>;
+  onDeleteComment?: (taskId: string, commentId: string) => Promise<void>;
   onDeleteTask?: (taskId: string) => Promise<void>;
   onTaskUpdated?: (task: Task) => void | Promise<void>;
 };
@@ -38,6 +40,8 @@ export function TaskDetails({
   onReturnTask,
   onCompleteTask,
   onAddComment,
+  onEditComment,
+  onDeleteComment,
   onDeleteTask,
   onTaskUpdated,
 }: TaskDetailsProps) {
@@ -220,15 +224,25 @@ export function TaskDetails({
         <Comments
           key={taskId}
           comments={comments}
+          userId={userId}
           onAddComment={
             onAddComment
               ? (content) => onAddComment(taskId, content)
+              : undefined
+          }
+          onEditComment={onEditComment}
+          onDeleteComment={
+            onDeleteComment
+              ? (commentId) => onDeleteComment(taskId, commentId)
               : undefined
           }
           canAddComment={
             ['new', 'waiting', 'in_progress'].includes(task.status) &&
             Boolean(onAddComment)
           }
+          canManageComments={['new', 'waiting', 'in_progress'].includes(
+            task.status,
+          )}
         />
       </div>
 

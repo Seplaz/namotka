@@ -99,7 +99,7 @@ export function validateTaskForm(
 
   if (!isValidClientQuery(draft.clientQuery)) {
     errors.client =
-      'Организация: 10 цифр ИНН-9 цифр КПП и название. ИП: 12 цифр ИНН ИП и ФИО. Проверьте формат.';
+      'Организация: 10 цифр ИНН / 9 цифр КПП и название. ИП: 12 цифр ИНН ИП и ФИО. Проверьте формат.';
   }
 
   if (!normalizePhone(draft.phone)) {

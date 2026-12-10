@@ -10,7 +10,12 @@ import {
 import type { Task } from '@/types/task';
 import { useToast } from '@/hooks/useToast';
 import type { Comment } from '@/types/comment';
-import { createComment, getComments } from '@/services/commentsService';
+import {
+  createComment,
+  getComments,
+  updateComment,
+  deleteComment,
+} from '@/services/commentsService';
 import { PageState } from '@/components/PageState/PageState';
 import { AlertCircle } from 'lucide-react';
 
@@ -247,6 +252,32 @@ export function DashboardPage({ userId }: DashboardPageProps) {
     });
   }
 
+  async function handleEditComment(commentId: string, content: string) {
+    const updatedComment = await updateComment(commentId, content);
+
+    setCommentsByTask((current) => {
+      const taskComments = current[updatedComment.task_id] ?? [];
+
+      return {
+        ...current,
+        [updatedComment.task_id]: taskComments.map((comment) =>
+          comment.id === updatedComment.id ? updatedComment : comment,
+        ),
+      };
+    });
+  }
+
+  async function handleDeleteComment(taskId: string, commentId: string) {
+    await deleteComment(commentId);
+
+    setCommentsByTask((current) => ({
+      ...current,
+      [taskId]: (current[taskId] ?? []).filter(
+        (comment) => comment.id !== commentId,
+      ),
+    }));
+  }
+
   if (isLoading) {
     return <Loader />;
   }
@@ -273,9 +304,11 @@ export function DashboardPage({ userId }: DashboardPageProps) {
       onStartTask={handleStartTask}
       onReturnTask={handleReturnTask}
       onCompleteTask={handleCompleteTask}
-      onAddComment={handleAddComment}
       onDeleteTask={handleDeleteTask}
       onTaskUpdated={handleTaskUpdated}
+      onAddComment={handleAddComment}
+      onEditComment={handleEditComment}
+      onDeleteComment={handleDeleteComment}
     />
   );
 }

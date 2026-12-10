@@ -1,7 +1,8 @@
 .dashboard {
-  overflow: hidden;
+  block-size: 100%;
   min-inline-size: 0;
   min-block-size: 0;
+  overflow: hidden;
 }
 
 .content {
@@ -12,13 +13,15 @@
   padding: 24px;
   min-inline-size: 0;
   min-block-size: 0;
+  inline-size: 100%;
   block-size: 100%;
+  box-sizing: border-box;
 }
 
 .toolbar {
   display: grid;
   gap: 24px;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   grid-area: 1 / 1 / 2 / 3;
 }
 

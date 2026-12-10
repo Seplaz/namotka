@@ -29,6 +29,8 @@ type DashboardProps = {
   onCompleteTask: (taskId: string) => Promise<void>;
   commentsByTask: Record<string, Comment[]>;
   onAddComment: (taskId: string, content: string) => Promise<void>;
+  onEditComment: (commentId: string, content: string) => Promise<void>;
+  onDeleteComment: (taskId: string, commentId: string) => Promise<void>;
   onDeleteTask: (taskId: string) => Promise<void>;
   onTaskUpdated: (task: Task) => void;
 };
@@ -42,6 +44,8 @@ export function Dashboard({
   onCompleteTask,
   commentsByTask,
   onAddComment,
+  onEditComment,
+  onDeleteComment,
   onDeleteTask,
   onTaskUpdated,
 }: DashboardProps) {
@@ -138,6 +142,8 @@ export function Dashboard({
           onReturnTask={onReturnTask}
           onCompleteTask={onCompleteTask}
           onAddComment={onAddComment}
+          onEditComment={onEditComment}
+          onDeleteComment={onDeleteComment}
           onDeleteTask={onDeleteTask}
           onTaskUpdated={onTaskUpdated}
         />

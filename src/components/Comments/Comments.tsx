@@ -1,20 +1,27 @@
 import styles from './Comments.module.css';
 
 import { useState } from 'react';
-import { CornerRightUp } from 'lucide-react';
+import { Check, CornerRightUp, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 
 import type { Comment } from '@/types/comment';
 
 import { Input } from '@/components/Input/Input';
+import { Button } from '@/components/Button/Button';
+import { ActionsMenu } from '@/components/ActionsMenu/ActionsMenu';
+import { Confirm } from '@/components/Confirm/Confirm';
 import { useToast } from '@/hooks/useToast';
 
 const MAX_COMMENT_LENGTH = 1000;
 
 type CommentsProps = {
   comments?: Comment[];
+  userId: string;
   onAddComment?: (content: string) => Promise<void>;
+  onEditComment?: (commentId: string, content: string) => Promise<void>;
+  onDeleteComment?: (commentId: string) => Promise<void>;
   canAddComment?: boolean;
+  canManageComments?: boolean;
 };
 
 const variants = {
@@ -37,17 +44,32 @@ const variants = {
 
 export function Comments({
   comments = [],
+  userId,
   onAddComment,
+  onEditComment,
+  onDeleteComment,
   canAddComment = true,
+  canManageComments = true,
 }: CommentsProps) {
   const { showToast } = useToast();
 
   const [content, setContent] = useState('');
   const [isSending, setIsSending] = useState(false);
 
+  const [editingCommentId, setEditingCommentId] = useState<string | null>(null);
+  const [editContent, setEditContent] = useState('');
+  const [isSaving, setIsSaving] = useState(false);
+
+  const [deletingComment, setDeletingComment] = useState<Comment | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+
   const trimmedContent = content.trim();
   const hasContent = trimmedContent.length > 0;
   const isTooLong = trimmedContent.length > MAX_COMMENT_LENGTH;
+
+  const trimmedEditContent = editContent.trim();
+  const hasEditContent = trimmedEditContent.length > 0;
+  const isEditTooLong = trimmedEditContent.length > MAX_COMMENT_LENGTH;
 
   const shouldReduceMotion = useReducedMotion();
 
@@ -75,6 +97,71 @@ export function Comments({
     }
   }
 
+  function handleStartEdit(comment: Comment) {
+    setEditingCommentId(comment.id);
+    setEditContent(comment.content);
+  }
+
+  function handleCancelEdit() {
+    if (isSaving) return;
+
+    setEditingCommentId(null);
+    setEditContent('');
+  }
+
+  async function handleSaveEdit(commentId: string) {
+    if (!onEditComment || !hasEditContent || isEditTooLong || isSaving) {
+      return;
+    }
+
+    try {
+      setIsSaving(true);
+      await onEditComment(commentId, trimmedEditContent);
+
+      setEditingCommentId(null);
+      setEditContent('');
+
+      showToast({
+        type: 'success',
+        message: 'Комментарий изменён',
+      });
+    } catch (error) {
+      console.error('Не удалось изменить комментарий:', error);
+
+      showToast({
+        type: 'error',
+        message: 'Не удалось изменить комментарий',
+      });
+    } finally {
+      setIsSaving(false);
+    }
+  }
+
+  async function handleConfirmDelete() {
+    if (!deletingComment || !onDeleteComment || isDeleting) return;
+
+    try {
+      setIsDeleting(true);
+      await onDeleteComment(deletingComment.id);
+
+      setDeletingComment(null);
+
+      showToast({
+        type: 'success',
+        message: 'Комментарий удалён',
+      });
+    } catch (error) {
+      console.error('Не удалось удалить комментарий:', error);
+
+      showToast({
+        type: 'error',
+        message: 'Не удалось удалить комментарий',
+      });
+    } finally {
+      setIsDeleting(false);
+    }
+  }
+
   return (
     <section className={styles.comments}>
       <header className={styles.header}>
@@ -85,36 +172,106 @@ export function Comments({
       <div className={styles.list}>
         <AnimatePresence initial={false} mode="popLayout">
           {comments.length > 0 ? (
-            comments.map((comment) => (
-              <motion.article
-                key={comment.id}
-                className={styles.comment}
-                variants={variants}
-                initial="hidden"
-                animate="visible"
-                exit="exit"
-                transition={transition}
-                layout="position"
-                style={{ overflow: 'hidden' }}
-              >
-                <div className={styles.meta}>
-                  <span className={styles.author}>
-                    {comment.authorName ?? 'Неизвестный пользователь'}
-                  </span>
+            comments.map((comment) => {
+              const isEditing = editingCommentId === comment.id;
+              const canManage =
+                canManageComments &&
+                comment.created_by === userId &&
+                Boolean(onDeleteComment);
 
-                  <time className={styles.date} dateTime={comment.created_at}>
-                    {new Date(comment.created_at).toLocaleString('ru-RU', {
-                      day: 'numeric',
-                      month: 'short',
-                      hour: '2-digit',
-                      minute: '2-digit',
-                    })}
-                  </time>
-                </div>
+              return (
+                <motion.article
+                  key={comment.id}
+                  className={styles.comment}
+                  variants={variants}
+                  initial="hidden"
+                  animate="visible"
+                  exit="exit"
+                  transition={transition}
+                  layout="position"
+                  style={{ overflow: 'hidden' }}
+                >
+                  <div className={styles.meta}>
+                    <span className={styles.author}>
+                      {comment.authorName ?? 'Неизвестный пользователь'}
+                    </span>
 
-                <p className={styles.text}>{comment.content}</p>
-              </motion.article>
-            ))
+                    <div className={styles.controls}>
+                      <time
+                        className={styles.date}
+                        dateTime={comment.created_at}
+                      >
+                        {new Date(comment.created_at).toLocaleString('ru-RU', {
+                          day: 'numeric',
+                          month: 'short',
+                          hour: '2-digit',
+                          minute: '2-digit',
+                        })}
+                      </time>
+
+                      {canManage && !isEditing && (
+                        <ActionsMenu
+                          onEdit={
+                            onEditComment
+                              ? () => handleStartEdit(comment)
+                              : undefined
+                          }
+                          onDelete={() => setDeletingComment(comment)}
+                          disabled={isSaving || isDeleting}
+                        />
+                      )}
+                    </div>
+                  </div>
+
+                  {isEditing ? (
+                    <form
+                      className={styles.editForm}
+                      onSubmit={(event) => {
+                        event.preventDefault();
+                        void handleSaveEdit(comment.id);
+                      }}
+                    >
+                      <Input
+                        className={styles.editInput}
+                        value={editContent}
+                        onChange={(event) => setEditContent(event.target.value)}
+                        maxLength={MAX_COMMENT_LENGTH}
+                        disabled={isSaving}
+                        autoFocus
+                      />
+
+                      <div className={styles.editActions}>
+                        <Button
+                          type="submit"
+                          icon={<Check size={16} />}
+                          disabled={
+                            !hasEditContent ||
+                            isEditTooLong ||
+                            trimmedEditContent === comment.content.trim() ||
+                            isSaving
+                          }
+                          loading={isSaving}
+                          loadingText="Сохранение..."
+                        >
+                          Сохранить
+                        </Button>
+
+                        <Button
+                          type="button"
+                          icon={<X size={16} />}
+                          onClick={handleCancelEdit}
+                          disabled={isSaving}
+                        >
+                          Отмена
+                        </Button>
+                      </div>
+                    </form>
+                  ) : (
+                    <p className={styles.text}>{comment.content}</p>
+                  )}
+                </motion.article>
+              );
+            })
           ) : (
             <motion.p
               key="empty"
@@ -156,6 +313,19 @@ export function Comments({
             <CornerRightUp size={18} />
           </button>
         </form>
+      )}
+
+      {deletingComment && (
+        <Confirm
+          title="Удалить комментарий?"
+          description="Комментарий будет удалён без возможности восстановления."
+          confirmText="Удалить комментарий"
+          isLoading={isDeleting}
+          onConfirm={handleConfirmDelete}
+          onClose={() => {
+            if (!isDeleting) setDeletingComment(null);
+          }}
+        />
       )}
     </section>
   );
