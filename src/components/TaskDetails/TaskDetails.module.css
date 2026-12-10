@@ -82,7 +82,7 @@
   gap: 12px;
 }
 
-.actions > * {
+.actions > button {
   flex: 1;
   min-inline-size: 0;
 }

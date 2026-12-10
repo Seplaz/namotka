@@ -319,7 +319,7 @@ export function Comments({
         <Confirm
           title="Удалить комментарий?"
           description="Комментарий будет удалён без возможности восстановления."
-          confirmText="Удалить комментарий"
+          confirmText="Удалить"
           isLoading={isDeleting}
           onConfirm={handleConfirmDelete}
           onClose={() => {
