@@ -134,36 +134,28 @@ export function DashboardPage({ userId }: DashboardPageProps) {
           try {
             await refreshTasks();
           } catch (error) {
-            console.error('Не удалось обновить намотки через Realtime:', error);
+            console.error('Не удалось обновить задачи через Realtime:', error);
           }
         },
       )
-      // .on(
-      //   'postgres_changes',
-      //   {
-      //     event: '*',
-      //     schema: 'public',
-      //     table: 'comments',
-      //   },
-      //   async () => {
-      //     const taskIds = tasksRef.current.map((task) => task.id);
-      //     await refreshComments(taskIds);
-      //   },
-      // )
-      // .subscribe((status) => {
-      //   console.log('Dashboard Realtime status:', status);
-      // });
       .on(
         'postgres_changes',
         {
           event: '*',
           schema: 'public',
-          table: 'tasks',
+          table: 'comments',
         },
-        async (payload) => {
-          console.log('Получено событие tasks:', payload);
+        async () => {
+          try {
+            const taskIds = tasksRef.current.map((task) => task.id);
 
-          await refreshTasks();
+            await refreshComments(taskIds);
+          } catch (error) {
+            console.error(
+              'Не удалось обновить комментарии через Realtime:',
+              error,
+            );
+          }
         },
       )
       .subscribe((status, error) => {
