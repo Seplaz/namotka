@@ -52,6 +52,35 @@
   cursor: not-allowed;
 }
 
+.sm {
+  gap: 8px;
+  padding: 0 16px;
+  font-size: 14px;
+  min-block-size: 40px;
+  inline-size: auto;
+}
+
+.outline {
+  background-color: transparent;
+  color: var(--color-text-primary);
+  box-shadow: inset 0 0 0 1.5px var(--color-border);
+}
+
+.outline:hover:not(:disabled) {
+  background-color: var(--color-input-background-hover);
+  color: var(--color-text-primary);
+}
+
+.outline:active:not(:disabled) {
+  background-color: var(--color-input-background);
+  color: var(--color-text-primary);
+}
+
+.outline:disabled {
+  background-color: transparent;
+  color: var(--color-text-disabled);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .loader {
     animation: none;
