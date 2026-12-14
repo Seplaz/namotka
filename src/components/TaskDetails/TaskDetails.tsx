@@ -15,7 +15,6 @@ import { Button } from '@/components/Button/Button';
 import { Confirm } from '@/components/Confirm/Confirm';
 import { Modal } from '@/components/Modal/Modal';
 import { EditTask } from '@/components/EditTask/EditTask';
-import { TaskFooter } from '@/components/TaskFooter/TaskFooter';
 
 type TaskDetailsProps = {
   task: Task | null;
@@ -85,14 +84,6 @@ export function TaskDetails({
   const canComplete = isInProgress && Boolean(onCompleteTask);
 
   const hasActions = canStart || canReturn || canComplete;
-
-  const footerTitle = isInProgress ? 'Задача в работе' : 'Задача свободна';
-
-  const footerDescription = isInProgress
-    ? task.assigneeName
-      ? `Исполнитель: ${task.assigneeName}`
-      : undefined
-    : 'Возьмите её в работу, когда будете готовы';
 
   const clientName = task.client?.name ?? 'Клиент не указан';
   const inn = task.client?.inn ?? '';
@@ -256,11 +247,10 @@ export function TaskDetails({
       </div>
 
       {hasActions && (
-        <TaskFooter title={footerTitle} description={footerDescription}>
+        <div className={styles.actions}>
           {canStart && (
             <Button
               type="button"
-              size="sm"
               icon={<ArrowRight size={16} />}
               onClick={handleStart}
               loading={pendingAction === 'start'}
@@ -273,8 +263,6 @@ export function TaskDetails({
           {canReturn && (
             <Button
               type="button"
-              size="sm"
-              variant="outline"
               icon={<Undo2 size={16} />}
               onClick={handleReturn}
               loading={pendingAction === 'return'}
@@ -287,7 +275,6 @@ export function TaskDetails({
           {canComplete && (
             <Button
               type="button"
-              size="sm"
               icon={<Check size={16} />}
               onClick={handleComplete}
               loading={pendingAction === 'complete'}
@@ -296,7 +283,7 @@ export function TaskDetails({
               Завершить
             </Button>
           )}
-        </TaskFooter>
+        </div>
       )}
 
       {isEditModalOpen && onTaskUpdated && (

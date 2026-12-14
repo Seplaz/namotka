@@ -7,8 +7,6 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   iconPosition?: 'left' | 'right';
   loading?: boolean;
   loadingText?: string;
-  variant?: 'primary' | 'outline';
-  size?: 'md' | 'sm';
 };
 
 export function Button({
@@ -19,24 +17,13 @@ export function Button({
   loadingText,
   disabled,
   className,
-  variant = 'primary',
-  size = 'md',
   ...props
 }: ButtonProps) {
   const isDisabled = disabled || loading;
 
-  const classes = [
-    styles.button,
-    variant === 'outline' && styles.outline,
-    size === 'sm' && styles.sm,
-    className,
-  ]
-    .filter(Boolean)
-    .join(' ');
-
   return (
     <button
-      className={classes}
+      className={`${styles.button} ${className ?? ''}`}
       disabled={isDisabled}
       aria-busy={loading}
       {...props}
