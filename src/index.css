@@ -49,11 +49,18 @@
   --color-button-text-disabled: #666666;
 
   /* Secondary button */
-  --color-button-secondary-background: #232323;
+  --color-button-secondary-background: #242424;
   --color-button-secondary-background-hover: #2d2d2d;
   --color-button-secondary-background-active: #373737;
-  --color-button-secondary-border: rgb(255 255 255 / 10%);
+  --color-button-secondary-background-disabled: #202020;
+
+  --color-button-secondary-border: rgb(255 255 255 / 12%);
+  --color-button-secondary-border-hover: rgb(255 255 255 / 18%);
+  --color-button-secondary-border-active: rgb(255 255 255 / 22%);
+  --color-button-secondary-border-disabled: rgb(255 255 255 / 6%);
+
   --color-button-secondary-text: #ececec;
+  --color-button-secondary-text-disabled: #777777;
 
   --color-icon-button-background: rgb(255 255 255 / 12%);
   --color-icon-button-background-hover: rgb(255 255 255 / 18%);

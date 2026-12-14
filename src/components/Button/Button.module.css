@@ -3,24 +3,77 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 12px 24px;
+
   border: none;
   border-radius: 12px;
-  background-color: var(--color-button-background);
-  color: var(--color-button-text);
-  font-size: 16px;
+
   font-weight: 500;
+  font-size: 16px;
   line-height: normal;
+  white-space: nowrap;
+
+  padding: 12px 24px;
+
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+
+  cursor: pointer;
+  user-select: none;
+
   transition:
     background-color 150ms ease,
     color 150ms ease;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+}
+
+.default {
+  inline-size: 100%;
   min-block-size: 45px;
-  block-size: min-content;
+}
+
+.small {
+  inline-size: fit-content;
+}
+
+.fullWidth {
   inline-size: 100%;
 }
 
-.full {
-  inline-size: 100%;
+.primary {
+  background-color: var(--color-button-background);
+  color: var(--color-button-text);
+}
+
+.primary:hover:not(:disabled) {
+  background-color: var(--color-button-background-hover);
+  color: var(--color-button-text-hover);
+}
+
+.primary:active:not(:disabled) {
+  background-color: var(--color-button-background-active);
+  color: var(--color-button-text-disabled);
+}
+
+.secondary {
+  background-color: var(--color-button-secondary-background);
+  color: var(--color-button-secondary-text);
+}
+
+.secondary:hover:not(:disabled) {
+  background-color: var(--color-button-secondary-background-hover);
+}
+
+.secondary:active:not(:disabled) {
+  background-color: var(--color-button-secondary-background-active);
+}
+
+.secondary:disabled {
+  background-color: var(--color-button-secondary-background-disabled);
+  color: var(--color-button-secondary-text-disabled);
 }
 
 .loader {
@@ -53,6 +106,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+
   .loader {
     animation: none;
   }

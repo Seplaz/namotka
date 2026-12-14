@@ -253,6 +253,7 @@ export function TaskDetails({
           {canStart && (
             <Button
               type="button"
+              size="small"
               icon={<ArrowRight size={16} />}
               onClick={handleStart}
               loading={pendingAction === 'start'}
@@ -265,6 +266,8 @@ export function TaskDetails({
           {canReturn && (
             <Button
               type="button"
+              size="small"
+              variant="secondary"
               icon={<Undo2 size={16} />}
               onClick={handleReturn}
               loading={pendingAction === 'return'}
@@ -277,6 +280,7 @@ export function TaskDetails({
           {canComplete && (
             <Button
               type="button"
+              size="small"
               icon={<Check size={16} />}
               onClick={handleComplete}
               loading={pendingAction === 'complete'}

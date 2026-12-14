@@ -5,6 +5,9 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react';
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   icon?: ReactNode;
   iconPosition?: 'left' | 'right';
+  variant?: 'primary' | 'secondary';
+  size?: 'default' | 'small';
+  fullWidth?: boolean;
   loading?: boolean;
   loadingText?: string;
 };
@@ -13,20 +16,35 @@ export function Button({
   children,
   icon,
   iconPosition = 'left',
+  variant = 'primary',
+  size = 'default',
+  fullWidth = false,
   loading = false,
   loadingText,
   disabled,
   className,
+  type = 'button',
   ...props
 }: ButtonProps) {
   const isDisabled = disabled || loading;
 
+  const buttonClassName = [
+    styles.button,
+    styles[variant],
+    styles[size],
+    fullWidth && styles.fullWidth,
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
     <button
-      className={`${styles.button} ${className ?? ''}`}
+      {...props}
+      type={type}
+      className={buttonClassName}
       disabled={isDisabled}
       aria-busy={loading}
-      {...props}
     >
       {loading ? (
         <>
