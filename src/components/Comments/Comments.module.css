@@ -28,7 +28,7 @@
 
 .list {
   display: flex;
-  /* flex: 1 1 0; */
+  flex: 1 1 0;
   flex-direction: column;
   gap: 12px;
   min-inline-size: 0;
@@ -58,8 +58,8 @@
   flex: 0 0 auto;
   flex-direction: column;
   gap: 6px;
-  padding-block-end: 12px;
-  border-block-end: 2px solid var(--color-border);
+  /* padding-block-end: 12px; */
+  /* border-block-end: 2px solid var(--color-border); */
 }
 
 .meta {
