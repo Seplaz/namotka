@@ -246,6 +246,8 @@ export function TaskDetails({
         />
       </div>
 
+      <div className={styles.divider} />
+
       {hasActions && (
         <div className={styles.actions}>
           {canStart && (
