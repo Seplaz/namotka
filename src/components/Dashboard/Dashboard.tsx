@@ -131,7 +131,7 @@ export function Dashboard({
           tasks={filteredTasks}
           selectedTaskId={selectedTask?.id ?? null}
           onSelectTask={handleSelectTask}
-          emptyMessage="Намотки отсутствуют."
+          emptyMessage="Намотки отсутствуют"
         />
 
         <TaskDetails

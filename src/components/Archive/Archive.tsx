@@ -73,8 +73,8 @@ export function Archive({ userId, tasks, commentsByTask }: ArchiveProps) {
           onSelectTask={handleSelectTask}
           emptyMessage={
             normalizedQuery
-              ? 'По вашему запросу ничего не найдено.'
-              : 'Завершённых намоток пока нет.'
+              ? 'По вашему запросу ничего не найдено'
+              : 'Завершённых намоток пока нет'
           }
         />
 
